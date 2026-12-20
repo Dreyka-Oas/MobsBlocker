@@ -1,0 +1,25 @@
+---
+title: "Cage"
+description: "Les mobs qui sortent d’une cage de donjon. Règle : spawner."
+icon: Flame
+---
+
+<Compare first clip="cage" open="Des zombies sortent de la cage d’un donjon." shut="La cage du donjon brûle, la salle est vide." />
+
+## Ce qui est bloqué [#what]
+
+La cage reste en place et brûle toujours. Elle essaie, mais le mob bloqué n’apparaît pas. Retirez la règle et elle repart.
+
+## Essayer [#try]
+
+Pour tous les monstres :
+
+```
+/spawnblocker preset monsters spawner
+```
+
+Pour un seul mob :
+
+```
+/spawnblocker add minecraft:zombie spawner
+```

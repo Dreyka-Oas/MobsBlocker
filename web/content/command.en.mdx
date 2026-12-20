@@ -1,0 +1,29 @@
+---
+title: "Command"
+description: "Mobs called with /summon. Rule: command."
+icon: Terminal2
+---
+
+<Compare first clip="cmd" open="The player types /summon wither, the Wither arrives above the village." shut="The same command is typed, the sky stays empty." />
+
+## What is blocked [#what]
+
+A plain `/summon`, typed by a player or run by a command block.
+
+<Callout type="warn" title="With data, it gets through">
+`/summon zombie ~ ~ ~ {NoAI:1b}` still works: maps and mods use it for their own mobs. Only the rule `all` stops it.
+</Callout>
+
+## Try it [#try]
+
+For every monster:
+
+```
+/spawnblocker preset monsters command
+```
+
+For a single mob:
+
+```
+/spawnblocker add minecraft:wither command
+```

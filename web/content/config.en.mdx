@@ -1,0 +1,30 @@
+---
+title: "Settings"
+description: "On the in-game screen, or by hand in the file."
+icon: Adjustments
+---
+
+Open the screen with `/spawnblocker config`. Each change is saved at once. To see this screen on a server, put the mod in your own game too.
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `enabled` | `true` | turns the whole mod on or off |
+| `removeExistingMobs` | `true` | with the rule `all`, also removes mobs already there |
+| `commandPermissionLevel` | `4` | the level needed for the commands, from 0 to 4 |
+| `rules` | none | your rules, mob by mob and group by group |
+
+## The file [#file]
+
+```json title="config/oas/mobs_blocker/mobs_blocker.json"
+{
+  "enabled": true,
+  "removeExistingMobs": true,
+  "commandPermissionLevel": 4,
+  "rules": {
+    "preset:monsters": ["natural"],
+    "minecraft:zombie": ["none"]
+  }
+}
+```
+
+It is read again while the server runs. In `rules`, a mob is written with its full name, a group with `preset:` in front, and every mob with `global_settings`.

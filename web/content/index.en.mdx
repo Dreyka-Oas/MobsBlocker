@@ -1,0 +1,51 @@
+---
+title: Home
+headline: "Shut the gate on mobs"
+description: "Choose which mobs enter your world, and which way: nature, a spawner, an egg or a command."
+icon: Home
+---
+
+<Infobox title="Mobs Blocker">
+  <Row name="Author">[Dreyka Oas](https://modrinth.com/user/DreykaOas)</Row>
+  <Row name="Version"><ReleaseFact show="version" /></Row>
+  <Row name="Minecraft"><ReleaseFact show="games" /></Row>
+  <Row name="Loaders"><ReleaseFact show="loaders" /></Row>
+  <Row name="Where">on the server, or in single player</Row>
+  <Row name="Languages">English, French</Row>
+  <Row name="License">MIT</Row>
+</Infobox>
+
+The mod goes on the server. Your players join with their normal game and install nothing.
+
+You decide for a single mob, for a group such as monsters, or for all of them. Blocked mobs stop appearing; the rest of the world stays as it was.
+
+<Buttons />
+
+<Compare first clip="night" open="A village at night, full of zombies, skeletons and creepers." shut="The same village at night, with its villagers and not a single monster." />
+
+## The four ways in [#ways]
+
+Each way has its own rule. Block one of them, or all four.
+
+<Ways>
+  <Way order={0} clip="night" icon="Moon" title="Nature" href="/en/natural">Night, caves, new land and structures.</Way>
+  <Way order={1} clip="cage" icon="Flame" title="Spawner" href="/en/spawner">A dungeon spawner still burns, but nothing comes out.</Way>
+  <Way order={2} clip="egg" icon="Egg" title="Egg" href="/en/egg">An egg used by hand or fired by a dispenser.</Way>
+  <Way order={3} clip="cmd" icon="Terminal2" title="Command" href="/en/command">A `/summon` typed in the game.</Way>
+</Ways>
+
+## First try [#first]
+
+This command clears the monsters from your nights:
+
+```
+/spawnblocker preset monsters natural
+```
+
+And this one lets the zombie through, and only the zombie:
+
+```
+/spawnblocker add minecraft:zombie none
+```
+
+The page [Make your command](/en/maker) writes yours in three clicks.

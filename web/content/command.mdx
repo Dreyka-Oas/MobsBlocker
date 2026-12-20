@@ -1,0 +1,29 @@
+---
+title: "Commande"
+description: "Les mobs appelés avec /summon. Règle : command."
+icon: Terminal2
+---
+
+<Compare first clip="cmd" open="Le joueur tape /summon wither, le Wither arrive au-dessus du village." shut="La même commande est tapée, le ciel reste vide." />
+
+## Ce qui est bloqué [#what]
+
+Un `/summon` simple, tapé par un joueur ou lancé par un bloc de commande.
+
+<Callout type="warn" title="Avec des données, il passe">
+`/summon zombie ~ ~ ~ {NoAI:1b}` passe quand même : les cartes et les mods s’en servent pour leurs propres mobs. Seule la règle `all` l’arrête.
+</Callout>
+
+## Essayer [#try]
+
+Pour tous les monstres :
+
+```
+/spawnblocker preset monsters command
+```
+
+Pour un seul mob :
+
+```
+/spawnblocker add minecraft:wither command
+```

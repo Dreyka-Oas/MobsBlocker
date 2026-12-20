@@ -5,6 +5,8 @@ from a screen in the game, with commands, or in a file.
 
 Server side: players do not need the mod to join. A player who has it also gets the settings screen.
 
+Guide with films, command maker and every setting: https://mobs-blocker.persodreykaoas.workers.dev
+
 ## Versions
 
 | Minecraft | Fabric | NeoForge | Forge |

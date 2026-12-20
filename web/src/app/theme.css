@@ -1,0 +1,46 @@
+/* Day: pale mist over the village. Night: the blue of the filmed sky. Oak and redstone come from the mod's icon. */
+/* main: the first button, the "with" label. second: the infobox title, sliders, gift buttons; dark = edge, ink = text on it. */
+@theme {
+  --color-second: #c9ad74;
+  --color-second-dark: #8f7443;
+  --color-second-ink: #2a2012;
+  --color-night: #16202b;
+  --color-main: #b3261a;
+  --color-main-dark: #6d140c;
+
+  --color-fd-background: #e9efee;
+  --color-fd-foreground: #1b2733;
+  --color-fd-muted: #dde6e5;
+  --color-fd-muted-foreground: #465763;
+  --color-fd-popover: #f6f9f8;
+  --color-fd-popover-foreground: #1b2733;
+  --color-fd-card: #f6f9f8;
+  --color-fd-card-foreground: #1b2733;
+  --color-fd-border: #bccaca;
+  --color-fd-primary: #a92318;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #dde6e5;
+  --color-fd-secondary-foreground: #1b2733;
+  --color-fd-accent: #d3dfde;
+  --color-fd-accent-foreground: #1b2733;
+  --color-fd-ring: #a92318;
+}
+
+.dark {
+  --color-fd-background: #18232f;
+  --color-fd-foreground: #e4ecef;
+  --color-fd-muted: #223242;
+  --color-fd-muted-foreground: #a9bac6;
+  --color-fd-popover: #203040;
+  --color-fd-popover-foreground: #e4ecef;
+  --color-fd-card: #1f2e3d;
+  --color-fd-card-foreground: #e4ecef;
+  --color-fd-border: #3a4f63;
+  --color-fd-primary: #ff8a76;
+  --color-fd-primary-foreground: #2a0d08;
+  --color-fd-secondary: #263849;
+  --color-fd-secondary-foreground: #e4ecef;
+  --color-fd-accent: #2c4054;
+  --color-fd-accent-foreground: #ffffff;
+  --color-fd-ring: #ff8a76;
+}

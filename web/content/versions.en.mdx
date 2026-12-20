@@ -1,0 +1,24 @@
+---
+title: "Versions"
+description: "One file per Minecraft version and per loader."
+icon: Table
+---
+
+This list comes from Modrinth and updates itself. Each number opens the file.
+
+<VersionsTable />
+
+## What it needs [#needs]
+
+| Mod | Need |
+| --- | --- |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | required with Fabric |
+| OasCore | already in the file |
+
+## With other mods [#mods]
+
+Mobs added by other mods are blocked like the game’s own, by full name:
+
+```
+/spawnblocker add othermod:ghoul natural
+```

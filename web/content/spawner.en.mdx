@@ -1,0 +1,25 @@
+---
+title: "Spawner"
+description: "Mobs that come out of a dungeon spawner. Rule: spawner."
+icon: Flame
+---
+
+<Compare first clip="cage" open="Zombies pour out of a dungeon spawner." shut="The dungeon spawner burns, the room is empty." />
+
+## What is blocked [#what]
+
+The spawner stays in place and keeps burning. It tries, but the blocked mob does not appear. Remove the rule and it starts again.
+
+## Try it [#try]
+
+For every monster:
+
+```
+/spawnblocker preset monsters spawner
+```
+
+For a single mob:
+
+```
+/spawnblocker add minecraft:zombie spawner
+```

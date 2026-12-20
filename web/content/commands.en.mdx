@@ -1,0 +1,42 @@
+---
+title: "Commands"
+description: "They all start with /spawnblocker."
+icon: Terminal2
+---
+
+You need level 4, the server owner’s. This level can be changed in the [settings](/en/config).
+
+| Command | Effect |
+| --- | --- |
+| `config` | opens the settings screen |
+| `add <mob> <rules>` | gives rules to one mob |
+| `preset <group> <rules>` | gives rules to a group |
+| `global <rules>` | gives rules to every mob |
+| `remove <mob>` | removes the rules of one mob |
+| `remove preset <group>` | removes those of a group |
+| `remove global` | removes those of every mob |
+| `list` | shows your rules |
+| `reload` | reads the file again now |
+| `reset` | clears every rule |
+
+The game suggests names as you type. The words that replace `<rules>` are in [Rules](/en/rules).
+
+## Examples [#examples]
+
+No more monsters at night:
+
+```
+/spawnblocker preset monsters natural
+```
+
+No phantoms at all:
+
+```
+/spawnblocker add minecraft:phantom all
+```
+
+Creepers only from an egg:
+
+```
+/spawnblocker add minecraft:creeper !egg
+```

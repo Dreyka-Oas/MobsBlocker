@@ -1,0 +1,48 @@
+---
+title: "Les règles"
+description: "Les mots à écrire, et qui gagne quand deux règles se croisent."
+icon: Scale
+---
+
+## Tous les mots [#words]
+
+| Règle | Ce qu’elle bloque |
+| --- | --- |
+| `natural` | la [nature](/natural) |
+| `spawner` | les [cages](/spawner) |
+| `egg` | les [œufs](/egg) |
+| `command` | les [commandes](/command) |
+| `all` | tout, même les mobs déjà là |
+| `!natural` | tout sauf la nature ; pareil avec `!spawner`, `!egg` et `!command` |
+| `none` | rien : une exception, ou une remise à zéro |
+
+Vous pouvez en écrire plusieurs : `natural spawner`. D’une commande à l’autre, elles s’ajoutent.
+
+## Qui gagne [#order]
+
+1. La règle du mob.
+2. Sinon, celle de son groupe.
+3. Sinon, celle de tous les mobs.
+
+Exemple : les monstres sont bloqués, le zombie a `none`. Le zombie passe, les autres monstres non.
+
+```
+/spawnblocker preset monsters all
+/spawnblocker add minecraft:zombie none
+```
+
+## Les groupes [#groups]
+
+| Groupe | Par exemple |
+| --- | --- |
+| `monsters` | zombie, squelette, creeper |
+| `creatures` | vache, mouton, poule |
+| `ambient` | chauve-souris |
+| `water` | calmar, dauphin |
+| `misc` | le reste, comme le villageois et le golem de fer |
+
+Une règle de groupe, ou pour tous, ne touche que les mobs. Les bateaux, les flèches et les objets au sol ne risquent rien.
+
+## Les mobs déjà là [#existing]
+
+Avec `all`, ils sont retirés quand leur terrain se charge. Avec une autre règle, ils restent. Le réglage `removeExistingMobs` coupe ce retrait.

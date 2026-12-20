@@ -1,0 +1,48 @@
+---
+title: "Rules"
+description: "The words to write, and who wins when two rules meet."
+icon: Scale
+---
+
+## Every word [#words]
+
+| Rule | What it blocks |
+| --- | --- |
+| `natural` | [nature](/en/natural) |
+| `spawner` | [spawners](/en/spawner) |
+| `egg` | [eggs](/en/egg) |
+| `command` | [commands](/en/command) |
+| `all` | everything, mobs already there included |
+| `!natural` | everything except nature; same with `!spawner`, `!egg` and `!command` |
+| `none` | nothing: an exception, or a fresh start |
+
+You can write several: `natural spawner`. From one command to the next, they add up.
+
+## Who wins [#order]
+
+1. The rule of the mob.
+2. Otherwise, the rule of its group.
+3. Otherwise, the rule for every mob.
+
+Example: monsters are blocked, the zombie has `none`. The zombie gets through, the other monsters do not.
+
+```
+/spawnblocker preset monsters all
+/spawnblocker add minecraft:zombie none
+```
+
+## Groups [#groups]
+
+| Group | For example |
+| --- | --- |
+| `monsters` | zombie, skeleton, creeper |
+| `creatures` | cow, sheep, chicken |
+| `ambient` | bat |
+| `water` | squid, dolphin |
+| `misc` | the rest, such as the villager and the iron golem |
+
+A group rule, or a rule for everything, only touches mobs. Boats, arrows and dropped items are safe.
+
+## Mobs already there [#existing]
+
+With `all`, they are removed when their land loads. With any other rule, they stay. The setting `removeExistingMobs` turns this removal off.
