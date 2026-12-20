@@ -18,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import oas.mobs_blocker.SpawnRules;
+import oas.mobs_blocker.compat.CommandParts;
 import oas.mobs_blocker.compat.Names;
 import oas.mobs_blocker.config.Settings;
 import oas.mobs_blocker.config.SettingsFile;
@@ -33,7 +34,7 @@ public final class SpawnBlockerCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("spawnblocker")
-            .requires(source -> Names.hasLevel(source, SettingsFile.current().commandPermissionLevel()))
+            .requires(CommandParts.level(() -> SettingsFile.current().commandPermissionLevel()))
             .then(Commands.literal("add").then(mob(true).then(rules(context -> Names.entityId(context, MOB)))))
             .then(Commands.literal("preset").then(category().then(rules(SpawnBlockerCommand::presetKey))))
             .then(Commands.literal("global").then(rules(context -> SpawnRules.GLOBAL_KEY)))
@@ -60,19 +61,19 @@ public final class SpawnBlockerCommand {
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, ?> mob(boolean anyEntity) {
-        return Commands.argument(MOB, Names.entityIdArgument()).suggests((context, builder) -> anyEntity
+        return Commands.argument(MOB, Names.entityIdArgument()).suggests(CommandParts.suggestions(builder -> anyEntity
             ? RuleSuggestions.names(BuiltInRegistries.ENTITY_TYPE.keySet().stream().map(Object::toString), builder)
-            : RuleSuggestions.names(SettingsFile.current().rules().keySet().stream().filter(SpawnBlockerCommand::isEntity), builder));
+            : RuleSuggestions.names(SettingsFile.current().rules().keySet().stream().filter(SpawnBlockerCommand::isEntity), builder)));
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> category() {
-        return Commands.argument(CATEGORY, StringArgumentType.word())
-            .suggests((context, builder) -> RuleSuggestions.names(SpawnRules.PRESETS.stream(), builder));
+        return Commands.argument(CATEGORY, CommandParts.word())
+            .suggests(CommandParts.suggestions(builder -> RuleSuggestions.names(SpawnRules.PRESETS.stream(), builder)));
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> rules(Function<CommandContext<CommandSourceStack>, String> key) {
-        return Commands.argument(RULES, StringArgumentType.greedyString())
-            .suggests((context, builder) -> RuleSuggestions.suggest(builder))
+        return Commands.argument(RULES, CommandParts.greedyString())
+            .suggests(CommandParts.suggestions(RuleSuggestions::suggest))
             .executes(context -> update(context.getSource(), key.apply(context), StringArgumentType.getString(context, RULES)));
     }
 
