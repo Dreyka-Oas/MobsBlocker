@@ -28,8 +28,8 @@ def say(t): chat('/title @s actionbar '+json.dumps({'text':t,'color':'gold'},ens
 def count(sel):
     r=chat(f'/execute if entity @e[{sel}]'); m=re.search(r'(?:quantit|compte|count|total|nombre)[^0-9]*(\d+)',r,re.I); return int(m[1]) if m else 0 if re.search('chou|chec|ail',r) else -1
 GROUPS, MOBS, SEARCH = (120,299), (120,359), (640,87)
-EGG, ORDER = (1017,318), (1120,318)
-MONSTERS_BACK = (1220,390)
+EGG, ORDER = (1012,212), (1103,212)
+MONSTERS_BACK = (1185,492)
 def until(f,t):
     e=time.time()+t
     while time.time()<e:
@@ -54,14 +54,14 @@ def play(cell):
     mc('click',*SEARCH); time.sleep(.2); mc('type','creeper'); time.sleep(.4); mc('click',*ORDER); a=until(lambda:rules().get('minecraft:creeper')==['command'],3); ok('clic Ordre',a,rules()); mc('click',*EGG); ok('clic Oeuf',until(lambda:rules().get('minecraft:creeper')==['egg','command'],3),rules()); time.sleep(.2); shot('4-creeper'); mc('key','Escape'); time.sleep(.4)
     near='distance=..14'
     r=chat('/summon creeper ~ ~1 ~2'); n=count(f'type=creeper,{near}'); ok('creeper refuse',n==0,(n,r)); chat('/summon cow ~ ~1 ~2'); n=count(f'type=cow,{near}'); ok('vache acceptee',n>=1,n); shot('5-vache')
-    chat('/fill ~-9 ~-6 ~-9 ~9 ~6 ~9 air replace spawner')
+    chat('/fill ~-9 ~-3 ~-9 ~9 ~6 ~9 air replace spawner')
     say('Test 2 : cage à zombies, puis bloquée'); chat('/kill @e[type=zombie]')
     chat('/setblock ~2 ~2 ~ spawner{SpawnData:{entity:{id:"minecraft:zombie"}},Delay:5s,MinSpawnDelay:10s,MaxSpawnDelay:20s,SpawnCount:4s,MaxNearbyEntities:6s,RequiredPlayerRange:16s}')
-    ok('cage libre',until(lambda:count(f'type=zombie,{near}')>0,15)); chat('/spawnblocker add zombie spawner'); chat('/kill @e[type=zombie]'); time.sleep(4); n=count(f'type=zombie,distance=..7'); ok('cage bloquee',n==0,n); chat('/fill ~-9 ~-6 ~-9 ~9 ~6 ~9 air replace spawner')
+    ok('cage libre',until(lambda:count(f'type=zombie,{near}')>0,15)); chat('/spawnblocker add zombie spawner'); chat('/kill @e[type=zombie]'); time.sleep(4); n=count(f'type=zombie,distance=..7'); ok('cage bloquee',n==0,n); chat('/fill ~-9 ~-3 ~-9 ~9 ~6 ~9 air replace spawner')
     say('Test 3 : la nuit, puis monstres de la nature bloqués'); chat('/spawnblocker reset'); wild=lambda:sum(max(0,count(f'type={t}')) for t in ('zombie','skeleton','creeper','spider'))
-    ok('nature libre',until(lambda:wild()>0,45)); chat('/spawnblocker preset monsters natural'); chat('/kill @e[type=!player]'); time.sleep(1.2); chat('/kill @e[type=!player]'); time.sleep(12); n=wild(); ok('nature bloquee',n==0,n)
+    ok('nature libre',until(lambda:wild()>0,45)); chat('/spawnblocker preset monsters natural'); chat('/kill @e[type=!player]'); time.sleep(1.2); chat('/kill @e[type=!player]'); time.sleep(12); shot('5b-nature'); n=wild(); ok('nature bloquee',n==0,(n,rules(),{t:count(f'type={t}') for t in ('zombie','skeleton','creeper','spider')},chat('/kill @e[type=!player]')))
     screen(); mc('click',*GROUPS); time.sleep(.3); shot('6-groupes'); mc('click',*MONSTERS_BACK); ok('clic remettre',until(lambda:'preset:monsters' not in rules(),3),rules()); mc('key','Escape'); chat('/spawnblocker reset'); chat('/time set noon'); say('Tout est bon')
-    bad=[x[:200] for x in log().splitlines() if re.search(r'mobs.?blocker',x,re.I) and re.search(r'ERROR|/WARN|Exception',x) and 'the old file' not in x]; ok('journal propre',not bad,bad[:2])
+    bad=[x[:200] for x in log().splitlines() if re.search(r'mobs.?blocker',x,re.I) and re.search(r'ERROR|/WARN|Exception',x) and 'the old file' not in x]; ok('journal propre',not bad,bad[:2]); open(f'{SHOTS}/{cell}-play.log','w').write(log()); mc('stop')
     return res
 def join(cell):
     l,v=cell.split('-',1)
@@ -71,7 +71,7 @@ def join(cell):
         rules=lambda: json.load(open(cfg))['general']['rules']
         def creeper(shot):
             mc('key','KeyT'); time.sleep(.35); mc('type','/oas mobs_blocker'); time.sleep(.15); mc('key','Enter'); time.sleep(3); mc('shot',f'{SHOTS}/{cell}-{shot}-ouvert.png')
-            mc('click',*SEARCH); time.sleep(.2); mc('type','creeper'); time.sleep(.5); mc('click',1103,212); time.sleep(1); mc('shot',f'{SHOTS}/{cell}-{shot}.png'); mc('key','Escape'); time.sleep(.4)
+            mc('click',*SEARCH); time.sleep(.2); mc('type','creeper'); time.sleep(.5); mc('click',*ORDER); time.sleep(1); mc('shot',f'{SHOTS}/{cell}-{shot}.png'); mc('key','Escape'); time.sleep(.4)
         if plain:
             c(f'op {who}'); time.sleep(.7); r=chat('/spawnblocker add creeper command'); ok('sans le mod, commande acceptee',rules().get('minecraft:creeper')==['command'],r)
             r=chat('/summon creeper ~ ~1 ~2'); ok('sans le mod, refus lisible','Mobs Blocker' in r and 'cmd.spawnblocker' not in r,r); mc('stop'); return
