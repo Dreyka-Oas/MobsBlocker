@@ -11,6 +11,7 @@ import java.util.Set;
 import oas.mobs_blocker.SpawnKind;
 import org.junit.jupiter.api.Test;
 
+/** Typed words against the rules written in the README, on random lists. */
 class RuleWordsTest {
     private static final List<String> POOL = List.of("all", "none", "natural", "spawner", "egg", "command",
         "!natural", "!spawner", "!egg", "!command", "", "All", "!all", "!none", "zombie", "!!egg");

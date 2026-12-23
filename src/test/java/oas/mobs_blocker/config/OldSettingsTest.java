@@ -14,6 +14,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/** Settings files of every older version, taken over once and never over a newer one. */
 class OldSettingsTest {
     @TempDir
     Path dir;

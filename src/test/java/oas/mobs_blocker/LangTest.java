@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
+/** English and French hold the same keys, with the same number of arguments. */
 class LangTest {
     private static JsonObject lang(String name) throws IOException {
         try (InputStream in = LangTest.class.getResourceAsStream("/assets/mobs_blocker/lang/" + name + ".json")) {

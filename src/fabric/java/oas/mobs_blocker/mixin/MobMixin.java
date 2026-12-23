@@ -6,6 +6,7 @@ import oas.mobs_blocker.fabric.SpawnedMob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
+/** Keeps on each mob the answer given when it spawned, read again at the doors of the world. */
 @Mixin(Mob.class)
 abstract class MobMixin implements SpawnedMob {
     @Unique
