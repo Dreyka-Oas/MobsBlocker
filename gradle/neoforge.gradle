@@ -7,4 +7,11 @@ apply from: rootProject.file('gradle/shared.gradle')
 
 neoForge {
     version = project.loader_version
+    addModdingDependenciesTo sourceSets.test
 }
+
+dependencies {
+    implementation(oascore) { transitive = false }
+}
+
+apply from: rootProject.file('gradle/carried.gradle')

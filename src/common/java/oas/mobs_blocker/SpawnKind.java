@@ -2,18 +2,12 @@ package oas.mobs_blocker;
 
 import java.util.Locale;
 
-/** How a mob arrives in the world. Each kind is one bit, so a set of rules is a single number. */
+/** How a mob arrives in the world. */
 public enum SpawnKind {
     NATURAL,
     SPAWNER,
     EGG,
     COMMAND;
-
-    public static final int ALL = (1 << values().length) - 1;
-
-    public int bit() {
-        return 1 << ordinal();
-    }
 
     public String rule() {
         return name().toLowerCase(Locale.ROOT);

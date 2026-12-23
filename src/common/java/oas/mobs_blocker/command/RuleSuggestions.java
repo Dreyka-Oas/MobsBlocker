@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
-import oas.mobs_blocker.SpawnRules;
 
 final class RuleSuggestions {
     private RuleSuggestions() {
@@ -27,23 +26,19 @@ final class RuleSuggestions {
         String before = input.substring(0, start);
         String word = input.substring(start);
         List<String> typed = before.isBlank() ? List.of() : Arrays.asList(before.trim().split("\\s+"));
-        if (typed.stream().anyMatch(RuleSuggestions::standsAlone)) {
+        if (typed.stream().anyMatch(RuleWords::standsAlone)) {
             return builder.buildFuture();
         }
-        for (String rule : SpawnRules.ALL_RULES) {
+        for (String rule : RuleWords.ALL) {
             offer(builder, before, word, typed, rule);
         }
-        offer(builder, before, word, typed, SpawnRules.NO_RULE);
+        offer(builder, before, word, typed, RuleWords.NONE);
         return builder.buildFuture();
     }
 
     private static void offer(SuggestionsBuilder builder, String before, String word, List<String> typed, String rule) {
-        if (rule.startsWith(word) && !typed.contains(rule) && (typed.isEmpty() || !standsAlone(rule))) {
+        if (rule.startsWith(word) && !typed.contains(rule) && (typed.isEmpty() || !RuleWords.standsAlone(rule))) {
             builder.suggest(before + rule);
         }
-    }
-
-    private static boolean standsAlone(String rule) {
-        return rule.equals("all") || rule.equals(SpawnRules.NO_RULE) || rule.startsWith("!");
     }
 }

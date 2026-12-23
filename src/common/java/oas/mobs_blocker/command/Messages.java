@@ -13,7 +13,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import oas.mobs_blocker.MobsBlocker;
-import oas.mobs_blocker.compat.PlayerLanguage;
+import oas.dreyka.oascore.game.Players;
 
 /** Texts are translated on the server: players do not need the mod, so their game may not have the lang files. */
 final class Messages {
@@ -24,7 +24,7 @@ final class Messages {
     }
 
     static String get(CommandSourceStack source, String key, Object... args) {
-        boolean french = source.getEntity() instanceof ServerPlayer player && PlayerLanguage.of(player).startsWith("fr_");
+        boolean french = source.getEntity() instanceof ServerPlayer player && Players.language(player).startsWith("fr_");
         return String.format((french ? FRENCH : ENGLISH).get("cmd.spawnblocker." + key), args);
     }
 

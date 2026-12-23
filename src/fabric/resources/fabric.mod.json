@@ -6,20 +6,30 @@
   "description": "${mod_description}",
   "authors": ["${mod_authors}"],
   "contact": {
-    "homepage": "https://modrinth.com/mod/mobsblocker"
+    "homepage": "https://mobs-blocker.persodreykaoas.workers.dev",
+    "sources": "https://github.com/Dreyka-Oas/MobsBlocker",
+    "issues": "https://github.com/Dreyka-Oas/MobsBlocker/issues"
   },
   "license": "${mod_license}",
   "icon": "logo.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["oas.mobs_blocker.fabric.MobsBlockerFabric"],
-    "client": ["oas.mobs_blocker.fabric.MobsBlockerFabricClient"]
+    "main": [{ "adapter": "oas", "value": "oas.mobs_blocker.fabric.MobsBlockerFabric" }]
   },
   "mixins": ["mobs_blocker.mixins.json"],
+  "jars": [{ "file": "META-INF/jars/oascore-fabric-${minecraft_version}-${oascore_version}.jar" }],
   "depends": {
-    "fabricloader": ">=0.15.0",
-    "fabric-api": "*",
+    "fabricloader": ">=${loader_minimum}",
     "minecraft": "${minecraft_version}",
+    "oascore": ">=${oascore_version}",
+    "fabric-api": ">=${fabric_version}"
+  },
+  "recommends": {
     "java": ">=${java_version}"
+  },
+  "custom": {
+    "modmenu": {
+      "links": { "modmenu.patreon": "https://www.patreon.com/DreykaOas" }
+    }
   }
 }

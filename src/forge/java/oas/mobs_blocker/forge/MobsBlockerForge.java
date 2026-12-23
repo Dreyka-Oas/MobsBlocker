@@ -6,13 +6,12 @@ import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.fml.common.Mod;
 import oas.mobs_blocker.MobsBlocker;
 import oas.mobs_blocker.SpawnGate;
-import oas.mobs_blocker.config.SettingsFile;
+import oas.mobs_blocker.config.BlockerOptions;
 
 @Mod(MobsBlocker.MOD_ID)
 public final class MobsBlockerForge {
     public MobsBlockerForge() {
-        SettingsFile.load();
-        ForgeNetwork.register();
+        BlockerOptions.register();
         ForgeEvents.register();
     }
 

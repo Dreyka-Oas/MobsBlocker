@@ -1,20 +1,27 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="${mod_license}"
+issueTrackerURL="https://github.com/Dreyka-Oas/MobsBlocker/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-displayURL="https://modrinth.com/mod/mobsblocker"
+displayURL="https://mobs-blocker.persodreykaoas.workers.dev"
+updateJSONURL="https://mobs-blocker.persodreykaoas.workers.dev/updates/neoforge.json"
 logoFile="logo.png"
 authors="${mod_authors}"
-description='''${mod_description}'''
+credits="${mod_authors}"
+description='''
+${mod_description}
+
+Patreon: https://www.patreon.com/DreykaOas
+'''
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[0,)"
+    versionRange="[${loader_minimum},)"
     ordering="NONE"
     side="BOTH"
 
@@ -23,4 +30,11 @@ description='''${mod_description}'''
     type="required"
     versionRange="[${minecraft_version}]"
     ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="oascore"
+    type="required"
+    versionRange="[${oascore_version},)"
+    ordering="AFTER"
     side="BOTH"

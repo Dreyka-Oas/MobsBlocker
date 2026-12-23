@@ -1,8 +1,9 @@
 {
   "required": true,
+  "plugin": "oas.dreyka.oascore.boot.GatedMixinPlugin",
   "package": "oas.mobs_blocker.mixin",
   "compatibilityLevel": "JAVA_${java_version}",
-  "mixins": [${version_mixins}
+  "mixins": [
     "EntityManagerMixin",
     "MobMixin",
     "SpawnReasonMixin",
