@@ -5,6 +5,11 @@ import server
 cell=sys.argv[1]; l,v=cell.split('-',1); server.BASE='/tmp/mobsblocker-load'; os.makedirs(server.BASE,exist_ok=True)
 seed=int(sys.argv[2]) if len(sys.argv)>2 else random.randrange(10**6); rnd=random.Random(seed); print('seed',seed,flush=True)
 MOBS=['zombie','skeleton','creeper','spider','cow','pig','sheep','chicken','husk','witch']; WAYS=['natural','spawner','egg','command']
+def change_one(c,want):
+    mob=f'minecraft:{rnd.choice(MOBS)}'
+    if mob in want and rnd.random()<0.4: c(f'spawnblocker remove {mob}'); del want[mob]
+    else: way=rnd.choice(WAYS); c(f'spawnblocker add {mob} {way}'); want.setdefault(mob,set()).add(way)
+    for _ in range(3): c(f'execute at @r run summon minecraft:{rnd.choice(MOBS)} ~{rnd.randint(-6,6)} ~1 ~{rnd.randint(-6,6)}')
 def visit(c,port,cfg,ok):
     out=open(f'{server.BASE}/bots.log','w')
     script=os.path.join(os.path.dirname(os.path.abspath(__file__)),'bots.js')
@@ -18,12 +23,7 @@ def visit(c,port,cfg,ok):
             while online()<n and time.time()<e: time.sleep(1)
             ok(f'{n} joueurs entres',online()==n,(online(),open(f'{server.BASE}/bots.log').read()[-300:]))
             c('spreadplayers 0 0 8 60 false @a'); c('effect give @a minecraft:resistance 600 4 true')
-            for _ in range(40):
-                mob=f'minecraft:{rnd.choice(MOBS)}'
-                if mob in want and rnd.random()<0.4: c(f'spawnblocker remove {mob}'); del want[mob]
-                else:
-                    way=rnd.choice(WAYS); c(f'spawnblocker add {mob} {way}'); want.setdefault(mob,set()).add(way)
-                for _ in range(3): c(f'execute at @r run summon minecraft:{rnd.choice(MOBS)} ~{rnd.randint(-6,6)} ~1 ~{rnd.randint(-6,6)}')
+            for _ in range(40): change_one(c,want)
             time.sleep(8)
             got={k:set(WAYS) if x==['all'] else set(x) for k,x in server.settings(cfg)['rules'].items()}
             ok(f'{n} joueurs : aucune regle perdue',got=={k:x for k,x in want.items() if x},{k:(want.get(k),got.get(k)) for k in set(want)|set(got) if want.get(k)!=got.get(k)})

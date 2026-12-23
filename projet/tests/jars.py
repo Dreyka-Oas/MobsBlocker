@@ -31,10 +31,8 @@ def check(jar, loader, minecraft, common):
         expected = f'{folder}oascore-{loader}-{minecraft}-{oascore}.jar'
         if inside != [expected]:
             wrong.append(f'carries {inside}, wants {expected}')
-        else:
-            with zipfile.ZipFile(io.BytesIO(z.read(expected))) as carried:
-                if not carried.namelist():
-                    wrong.append('empty OasCore')
+        elif not zipfile.ZipFile(io.BytesIO(z.read(expected))).namelist():
+            wrong.append('empty OasCore')
     return wrong
 
 
