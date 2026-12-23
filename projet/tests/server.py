@@ -60,7 +60,7 @@ def run(cell, visit=None, jar=None, keep=False, shift=0):
             a=[os.path.join(x,'unix_args.txt') for x,_,fs in os.walk(d+'/libraries') if 'unix_args.txt' in fs]
             cmd=[java,'-Xmx1400M']+(['@'+a[0]] if a else ['-jar',[x for x in os.listdir(d) if x.startswith('forge-') and x.endswith('.jar')][0]])+['nogui']
         open(d+'/eula.txt','w').write('eula=true\n')
-        open(d+'/server.properties','w').write(f'online-mode=false\nwhite-list=false\nserver-port={port+200}\nenable-rcon=true\nrcon.port={port}\nrcon.password=x\nlevel-seed=42\nview-distance=4\nsimulation-distance=4\nserver-ip=127.0.0.1\nmax-tick-time=-1\nmax-players=200\nallow-flight=true\npause-when-empty-seconds=-1\nspawn-protection=0\n')
+        open(d+'/server.properties','w').write(f'online-mode=false\nwhite-list=false\nserver-port={port+200}\nenable-rcon=true\nrcon.port={port}\nrcon.password=x\nlevel-seed=42\nview-distance=4\nsimulation-distance=4\nserver-ip=127.0.0.1\nmax-tick-time=-1\nmax-players=200\nallow-flight=true\npause-when-empty-seconds=-1\nspawn-protection=0\nop-permission-level={os.environ.get("OP_LEVEL","4")}\n')
         cfg=d+'/config/oas/mobs_blocker/mobs_blocker.json'
         def boot(n):
             nonlocal proc

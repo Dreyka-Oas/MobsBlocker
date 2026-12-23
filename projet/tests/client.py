@@ -148,6 +148,8 @@ def forged(c,port,cfg,ok,forge=False):
     def files(): return {os.path.join(x,f) for top in (home+'/config',home+'/mods') for x,_,fs in os.walk(top) for f in fs}|{os.path.join(x,f) for x in (home,os.path.dirname(home),os.path.dirname(os.path.dirname(home))) for f in os.listdir(x)}
     op=lambda p,yes: (c(f'{"op" if yes else "deop"} {p}'),time.sleep(1))
     c('spawnblocker reset'); p=Forger(port,'Forger',forge); time.sleep(2); before=read()
+    if os.environ.get('OP_LEVEL')=='2':
+        op('Forger',True); r=p.ask('mobs_blocker','commandPermissionLevel','0'); ok('S1 operateur de niveau 2 refuse',r=='NOT_ALLOWED' and read()==before,(r,read())); p.close(); return
     edits=[('rules/minecraft:zombie','all'),('rules','{"minecraft:zombie":["all"]}'),('enabled','false'),('commandPermissionLevel','0')]
     r=[p.ask('mobs_blocker',k,v) for k,v in edits]; ok('S1 sans droits, 4 changements faits a la main refuses',r==['NOT_ALLOWED']*4 and read()==before,(r,read()))
     p.send(4,text('spawnblocker add zombie all')); time.sleep(1); ok('S1 sans droits, commande envoyee a la main',read()==before,read()); ok('S1 sans droits, commande pas proposee',p.commands and b'spawnblocker' not in p.commands,len(p.commands))

@@ -27,7 +27,7 @@ public final class BlockerOptions {
     /** Alive for the game, but nothing that spawns: a rule about them would only surprise. */
     private static final List<String> NOT_MOBS = List.of("minecraft:player", "minecraft:armor_stand", "minecraft:mannequin");
 
-    public static final OasOptions OPTIONS = OasConfig.define(MobsBlocker.MOD_ID);
+    public static final OasOptions OPTIONS = OasConfig.define(MobsBlocker.MOD_ID).rulesLevel(4);
     private static final OptionGroup GENERAL = OPTIONS.rules(CATEGORY);
     public static final BoolOption ENABLED = GENERAL.bool("enabled", true);
     public static final BoolOption REMOVE_EXISTING_MOBS = GENERAL.bool("removeExistingMobs", true);
