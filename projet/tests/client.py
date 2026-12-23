@@ -24,6 +24,11 @@ def chat(text,t=4):
             time.sleep(.1)
         else: return ''
     return ''
+def ready():
+    for _ in range(10):
+        if chat('/time set noon',3): return True
+        mc('key','Escape'); time.sleep(1)
+    return False
 def say(t): chat('/title @s actionbar '+json.dumps({'text':t,'color':'gold'},ensure_ascii=False))
 def count(sel):
     r=chat(f'/execute if entity @e[{sel}]'); m=re.search(r'(?:quantit|compte|count|total|nombre)[^0-9]*(\d+)',r,re.I); return int(m[1]) if m else 0 if re.search('chou|chec|ail',r) else -1
@@ -47,7 +52,7 @@ def play(cell):
     ok('config cree',until(lambda:os.path.exists(cfg),5)); time.sleep(1.5)
     rules=lambda: json.load(open(cfg))['general']['rules']
     shot=lambda n: mc('shot',f'{SHOTS}/{cell}-{n}.png')
-    chat('/spawnblocker reset'); chat('/difficulty normal'); chat('/gamerule spawn_monsters true') if tuple(map(int,v.split('.')))>=(1,21,9) else None; chat('/time set midnight')
+    ok('tchat pret',ready()); chat('/spawnblocker reset'); chat('/difficulty normal'); chat('/gamerule spawn_monsters true') if tuple(map(int,v.split('.')))>=(1,21,9) else None; chat('/time set midnight')
     def screen():
         mc('key','KeyT'); time.sleep(.35); mc('type','/oas mobs_blocker'); time.sleep(.15); mc('key','Enter'); time.sleep(.9)
     say('Test 1 : je bloque le creeper dans l’écran'); screen(); shot('1-general'); mc('click',*GROUPS); time.sleep(.3); shot('2-groupes'); mc('click',*MOBS); time.sleep(.3); shot('3-mobs')
@@ -61,7 +66,7 @@ def play(cell):
     say('Test 3 : la nuit, puis monstres de la nature bloqués'); chat('/spawnblocker reset'); wild=lambda:sum(max(0,count(f'type={t}')) for t in ('zombie','skeleton','creeper','spider'))
     ok('nature libre',until(lambda:wild()>0,45)); chat('/spawnblocker preset monsters natural'); chat('/kill @e[type=!player]'); time.sleep(1.2); chat('/kill @e[type=!player]'); time.sleep(12); shot('5b-nature'); n=wild(); ok('nature bloquee',n==0,(n,rules(),{t:count(f'type={t}') for t in ('zombie','skeleton','creeper','spider')},chat('/kill @e[type=!player]')))
     screen(); mc('click',*GROUPS); time.sleep(.3); shot('6-groupes'); mc('click',*MONSTERS_BACK); ok('clic remettre',until(lambda:'preset:monsters' not in rules(),3),rules()); mc('key','Escape'); chat('/spawnblocker reset'); chat('/time set noon'); say('Tout est bon')
-    bad=[x[:200] for x in log().splitlines() if re.search(r'mobs.?blocker',x,re.I) and re.search(r'ERROR|/WARN|Exception',x) and 'the old file' not in x]; ok('journal propre',not bad,bad[:2]); open(f'{SHOTS}/{cell}-play.log','w').write(log()); mc('stop')
+    bad=[x[:200] for x in log().splitlines() if re.search(r'mobs.?blocker',x,re.I) and re.search(r'ERROR|/WARN|Exception',x) and 'the old file' not in x and not re.search(r'version.?check',x,re.I)]; ok('journal propre',not bad,bad[:2]); open(f'{SHOTS}/{cell}-play.log','w').write(log()); mc('stop')
     return res
 def join(cell):
     l,v=cell.split('-',1)
@@ -88,9 +93,10 @@ def join(cell):
         bad=[x[:200] for x in log().splitlines() if re.search(r'mobs.?blocker|oascore',x,re.I) and re.search(r'ERROR|/WARN|Exception',x) and 'the old file' not in x and 'versioncheck' not in x.lower()]; ok('journal du joueur propre',not bad,bad[:2]); open(f'{SHOTS}/{cell}-join.log','w').write(log()); mc('stop')
     return server.run(cell,visit)[1]
 joined='--join' in sys.argv; plain='--plain' in sys.argv
-for cell in [a for a in sys.argv[1:] if not a.startswith('--')]:
-    t=time.time()
-    try: r=(join if joined else play)(cell)
-    except Exception as e: r=[('ARRET',False,repr(e))]
-    bad=[x for x in r if not x[1]]; print(cell,f'{len(r)-len(bad)}/{len(r)}',f'{time.time()-t:.0f} s',flush=True)
-    for x in bad: print('   ',x[0],'|',x[2],flush=True)
+if __name__=='__main__':
+    for cell in [a for a in sys.argv[1:] if not a.startswith('--')]:
+        t=time.time()
+        try: r=(join if joined else play)(cell)
+        except Exception as e: r=[('ARRET',False,repr(e))]
+        bad=[x for x in r if not x[1]]; print(cell,f'{len(r)-len(bad)}/{len(r)}',f'{time.time()-t:.0f} s',flush=True)
+        for x in bad: print('   ',x[0],'|',x[2],flush=True)

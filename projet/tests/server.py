@@ -36,14 +36,17 @@ class Rcon:
     def __call__(s,c):
         try: return s.send(2,c)
         except TimeoutError: raise TimeoutError('no answer to: '+c[:200])
-def run(cell, visit=None):
-    l,v=cell.split('-',1); p=props(cell); i=VERS.index(v); d=f'{BASE}/{cell}'; port=26000+10*i+{'fabric':0,'neoforge':1,'forge':2}[l]
-    shutil.rmtree(d,ignore_errors=True); os.makedirs(d+'/mods'); java=f"/usr/lib/jvm/java-{p['java_version']}-openjdk/bin/java"
+def run(cell, visit=None, jar=None, keep=False, shift=0):
+    l,v=cell.split('-',1); p=props(cell); i=VERS.index(v); d=f'{BASE}/{cell}'; port=26000+10*i+{'fabric':0,'neoforge':1,'forge':2}[l]+shift
+    if not keep: shutil.rmtree(d,ignore_errors=True)
+    os.makedirs(d+'/mods',exist_ok=keep); java=f"/usr/lib/jvm/java-{p['java_version']}-openjdk/bin/java"
     env=dict(os.environ,JAVA_HOME=os.path.dirname(os.path.dirname(java)),PATH=os.path.dirname(java)+':'+os.environ['PATH']); env.pop('LD_LIBRARY_PATH',None)
     res=[]; proc=None
     def ok(name,cond,info=''): res.append((name,bool(cond),str(info)[:200]))
     try:
-        shutil.copy(f"{ROOT}/build/jars/mobs_blocker-{l}-{v}-{properties(ROOT+"/gradle.properties")["mod_version"]}.jar",d+'/mods/')
+        for old in os.listdir(d+'/mods'):
+            if old.startswith('mobs_blocker'): os.remove(f'{d}/mods/{old}')
+        shutil.copy(jar or f"{ROOT}/build/jars/mobs_blocker-{l}-{v}-{properties(ROOT+"/gradle.properties")["mod_version"]}.jar",d+'/mods/')
         if l=='fabric':
             get(f"https://meta.fabricmc.net/v2/versions/loader/{v}/{p['loader_version']}/1.1.1/server/jar",d+'/server.jar')
             q=urllib.parse.quote(json.dumps([v])); r=json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.modrinth.com/v2/project/fabric-api/version?game_versions={q}',headers={'User-Agent':'mod-test'}),timeout=60))
@@ -57,7 +60,7 @@ def run(cell, visit=None):
             a=[os.path.join(x,'unix_args.txt') for x,_,fs in os.walk(d+'/libraries') if 'unix_args.txt' in fs]
             cmd=[java,'-Xmx1400M']+(['@'+a[0]] if a else ['-jar',[x for x in os.listdir(d) if x.startswith('forge-') and x.endswith('.jar')][0]])+['nogui']
         open(d+'/eula.txt','w').write('eula=true\n')
-        open(d+'/server.properties','w').write(f'online-mode=false\nwhite-list=false\nserver-port={port+200}\nenable-rcon=true\nrcon.port={port}\nrcon.password=x\nlevel-seed=42\nview-distance=4\nsimulation-distance=4\nserver-ip=127.0.0.1\nmax-tick-time=-1\npause-when-empty-seconds=-1\nspawn-protection=0\n')
+        open(d+'/server.properties','w').write(f'online-mode=false\nwhite-list=false\nserver-port={port+200}\nenable-rcon=true\nrcon.port={port}\nrcon.password=x\nlevel-seed=42\nview-distance=4\nsimulation-distance=4\nserver-ip=127.0.0.1\nmax-tick-time=-1\nmax-players=200\npause-when-empty-seconds=-1\nspawn-protection=0\n')
         cfg=d+'/config/oas/mobs_blocker/mobs_blocker.json'
         def boot(n):
             nonlocal proc
@@ -177,7 +180,7 @@ def run(cell, visit=None):
             if any(r[0]=='ARRET' for r in res):
                 open(d+'/stack.txt','w').write(subprocess.run([java[:-4]+'jstack',str(proc.pid)],capture_output=True,text=True,timeout=60).stdout)
             proc.kill(); proc.wait()
-        if res and all(r[1] for r in res): shutil.rmtree(d,ignore_errors=True)
+        if not keep and res and all(r[1] for r in res): shutil.rmtree(d,ignore_errors=True)
     return cell,res
 if __name__=='__main__':
     os.makedirs(BASE,exist_ok=True)
