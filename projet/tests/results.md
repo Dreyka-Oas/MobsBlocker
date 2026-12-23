@@ -90,3 +90,6 @@ security: 1.21.1 on fabric, neoforge and forge, made-up player: changes without 
 network: 0 packets in 10 s without change, 1 send for the same rule set 3 times. Each real change goes to every player with OasCore: 108 bytes for 1 rule, 1,209 for 51, 11,109 for 501.
 
 Gains: none applied in Mobs Blocker, all checks together are about 0.1 % of the server thread.
+
+CPU: spawn and entry checks about 0.1 % of the server thread with 100 rules; ms per tick before and after overlap.
+GPU: not needed, the mod draws nothing of its own (the screen is OasCore's).
