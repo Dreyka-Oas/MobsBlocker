@@ -53,3 +53,40 @@ Joining, jars with OasCore 1.4.2: fabric-1.20.1, forge-1.20.1, neoforge-1.21.1 a
 Pictures (`shots.py`), 2026-12-23: shots read for all 26 cells, English and French: the refused `/summon` says the mob is blocked and the settings screen opens. Replayed: pictures taken before a slow screen had opened.
 
 Players load (`load.py`, 1, 10, 50 players), 2026-12-23: fabric-1.20.1 13/13 (seed 652597), neoforge-1.21.1 13/13, forge-26.1.2 13/13 (seed 961336, newest game the test bots speak). First fabric run read the word `all` in the file as a lost rule: test fixed, same seed replayed.
+
+## 2026-12-23, speed: before (commit 3e6518b, own settings) and after (1.3.0 with OasCore 1.4.2), neoforge-1.21.1
+
+`perf.py` and `packets.py`: same world, one core each time, jars in turn, median of 6 runs (server) and of 7 before, 6 after (game), lowest to highest in brackets. Other sessions ran games meanwhile (load 8 to 26 on 14 cores): a gap smaller than the brackets is noise. Tick load: 20 mobs brought in by `/summon` and 20 removed at each tick. "10 minutes" = 12,000 ticks run without pause (`/tick sprint`), 240,000 mobs.
+
+| CPU | Result |
+|---|---|
+| No rule | 5.79 ms per tick before (4.24 to 7.23), 4.89 ms after (4.50 to 6.30) |
+| 100 rules | 5.16 ms per tick before (3.78 to 6.41), 4.80 ms after (4.30 to 5.95) |
+| One spawn check, no rule | before 9.9 ns (6.7 to 12.7), after 7.3 ns (7.1 to 7.7) |
+| One spawn check, 100 rules | before 13.6 ns (13.1 to 15.0), after 19.5 ns (16.6 to 25.8) |
+| One entry check, no rule | before 4.5 ns (2.8 to 5.5), after 3.7 ns (3.5 to 4.0) |
+| One entry check, 100 rules | before 8.8 ns (7.1 to 9.2), after 14.3 ns (9.6 to 15.9) |
+| Share of the server thread, 100 rules (Flight Recorder, 1 run each, about 5,500 samples) | spawn and entry checks about 0.1 % before and after; held `/summon` reply 0.14 % after, did not exist before |
+
+| Start-up and memory | Result |
+|---|---|
+| Server | start-up 28.4 s before (25.2 to 34.8), 28.9 s after (25.7 to 35.0) |
+| Game, until it connects | start-up 25.4 s before (21.0 to 28.7), 25.9 s after (19.8 to 32.1) |
+| Heap in use after start | memory 157 MB before (153 to 161), 164 MB after (157 to 168) |
+| Heap in use after 10 minutes of spawning | memory 154.8 MB before (153.4 to 155.4), 156.9 MB after (156.3 to 157.2): nothing piles up |
+| Whole server process, start then 10 minutes | memory 560 then 567 MB before, 569 then 579 MB after |
+
+| Network, packets of the mod for one player | Result |
+|---|---|
+| Join, no rule | packets 0, bytes 0 before; packets 1, bytes 111 after |
+| One change, 1 rule | packets 0, bytes 0 before; packets 1, bytes 138 after |
+| One change, 100 rules | packets 0, bytes 0 before; packets 1, bytes 715 after (3,534 before compression) |
+| 60 s idle | packets 0, bytes 0 before; packets 0, bytes 0 after |
+| Settings screen opened, 100 rules | packets 1, bytes 723 before; packets 2, bytes 2,260 after |
+
+A whole join is about 911,000 bytes with either jar. Same count in every run, one left out: a foreign connection to the relay stopped its count (relay fixed, 3 runs of each jar replayed).
+
+security: 1.21.1 on fabric, neoforge and forge, made-up player: changes without rights, floods (3000 and 400), wrong or oversized values and paths out of the config folder all refused, 0 failed (16 checks per loader; neoforge --join 28/28). Two OasCore faults found (operator level 2 passed `commandPermissionLevel`; error log flood on neoforge), fixed in OasCore 1.4.3.
+network: 0 packets in 10 s without change, 1 send for the same rule set 3 times. Each real change goes to every player with OasCore: 108 bytes for 1 rule, 1,209 for 51, 11,109 for 501.
+
+Gains: none applied in Mobs Blocker, all checks together are about 0.1 % of the server thread.
