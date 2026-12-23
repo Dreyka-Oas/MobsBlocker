@@ -73,7 +73,7 @@ def run(cell, visit=None, jar=None, keep=False, shift=0):
             raise RuntimeError('no start')
         def stop(c):
             try: c('stop')
-            except Exception: pass
+            except (OSError,EOFError): pass
             proc.wait(120)
         def until(f,t=20):
             e=time.time()+t

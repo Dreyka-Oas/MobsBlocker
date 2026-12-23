@@ -1,5 +1,5 @@
 """Many connected players and mobs while rules change: load.py <loader>-<version> [seed]. Needs mineflayer in /tmp/mobsblocker-bots."""
-import json, os, random, re, subprocess, sys, time
+import os, random, re, subprocess, sys, time
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
 import server
 cell=sys.argv[1]; l,v=cell.split('-',1); server.BASE='/tmp/mobsblocker-load'; os.makedirs(server.BASE,exist_ok=True)

@@ -1,5 +1,5 @@
 """Metadata of the built jars: jars.py [folder of the jars]."""
-import glob, io, json, os, sys, zipfile
+import glob, io, os, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = 'https://mobs-blocker.persodreykaoas.workers.dev'
