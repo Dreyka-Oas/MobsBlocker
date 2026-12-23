@@ -6,7 +6,7 @@ icon: Scale
 
 ## Tous les mots [#words]
 
-| Règle | Ce qu’elle bloque |
+| Règle | Ce qu'elle bloque |
 | --- | --- |
 | `natural` | la [nature](/natural) |
 | `spawner` | les [cages](/spawner) |
@@ -16,9 +16,11 @@ icon: Scale
 | `!natural` | tout sauf la nature ; pareil avec `!spawner`, `!egg` et `!command` |
 | `none` | rien : une exception, ou une remise à zéro |
 
-Vous pouvez en écrire plusieurs : `natural spawner`. D’une commande à l’autre, elles s’ajoutent.
+Vous pouvez en écrire plusieurs : `natural spawner`. D'une commande à l'autre, elles s'ajoutent.
 
 ## Qui gagne [#order]
+
+Le jeu lit vos règles dans cet ordre et garde la première trouvée :
 
 1. La règle du mob.
 2. Sinon, celle de son groupe.
