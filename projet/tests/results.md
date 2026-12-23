@@ -96,3 +96,4 @@ GPU: not needed, the mod draws nothing of its own (the screen is OasCore's).
 
 With OasCore 1.4.3 and settings kept to level 4 (1.21.1, fabric, neoforge, forge): an operator of level 2 is refused (seen failing on the jar before, `OP_LEVEL=2 client.py --forged`), made-up player 16/16 per loader.
 Game suite on the new jars: fabric-1.20.1, neoforge-1.21.1, forge-26.4.1 12/12.
+Server suite on all 26 new jars: 55/55 per jar.
