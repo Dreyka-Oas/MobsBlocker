@@ -24,13 +24,13 @@ They need the owner level (4), which can be changed in the settings.
 
 | Command | What it does |
 |---|---|
-| `/spawnblocker config` | opens the settings screen |
+| `/spawnblocker config` | tells how to open the settings screen |
 | `/spawnblocker add <mob> <rules>` | sets the rules of one mob |
 | `/spawnblocker preset <group> <rules>` | sets the rules of a group: `monsters`, `creatures`, `ambient`, `water`, `misc` |
 | `/spawnblocker global <rules>` | sets the rules of every mob |
 | `/spawnblocker remove <mob>`, `remove preset <group>`, `remove global` | removes them |
 | `/spawnblocker list` | shows the rules |
-| `/spawnblocker reload` | reads the file again now |
+| `/spawnblocker reload` | kept from older versions: the file now applies by itself |
 | `/spawnblocker reset` | removes every rule |
 
 The rules of a mob win over those of its group, and those of a group win over the global ones.
@@ -55,19 +55,28 @@ Examples:
 
 ## Settings
 
-`config/oas/mobs_blocker.json`, also read again while the server runs.
+`/oas mobs_blocker`, or the OAS button of the pause menu, opens the screen: one row per mob and per group, with a button
+for each way to appear. Red is blocked, green is let in, and paler colours show what a mob gets from its group. On a
+server, only operators of level 4 may use it.
+
+Everything is kept in `config/oas/mobs_blocker/mobs_blocker.json`. The file can be edited while the server runs, it
+applies as soon as it is saved.
 
 | Setting | Default | Meaning |
 |---|---|---|
 | `enabled` | `true` | turns the whole mod on or off |
-| `remove_existing_mobs` | `true` | a mob blocked with `all` is also removed when its chunk loads |
-| `command_permission_level` | `4` | level needed for the commands and the screen |
-| `file_check_seconds` | `1` | how often the file is checked for changes |
+| `removeExistingMobs` | `true` | a mob blocked with `all` is also removed when its chunk loads |
+| `commandPermissionLevel` | `4` | level needed for `/spawnblocker`, from 0 to 4 |
 | `rules` | `{}` | the rules, as in `"minecraft:zombie": ["natural"]` or `"preset:monsters": ["all"]` |
 
-The rules of older versions (`config/spawnblocker.json`, `config/oas_work/mobs.oas`) are taken over at the first start.
+The rules of older versions (`config/oas/mobs_blocker.json`, `config/spawnblocker.json`, `config/oas_work/mobs.oas`) are
+taken over at the first start.
+
+[OasCore](https://github.com/Dreyka-Oas/OasCore), which holds the settings, is inside the jar: nothing more to install.
 
 ## Build
+
+OasCore first: `./gradlew publishToMavenLocal` in its own folder.
 
 Java 25, plus Java 8, 17 and 21 for the older Minecraft versions.
 

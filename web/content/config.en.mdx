@@ -4,7 +4,9 @@ description: "On the in-game screen, or by hand in the file."
 icon: Adjustments
 ---
 
-Open the screen with `/spawnblocker config`. Each change is saved at once. To see this screen on a server, put the mod in your own game too.
+Open the screen with `/oas mobs_blocker`, or with the OAS button of the pause menu. Each mob and each group has its row, with one button per way in: red is blocked, green gets through, and paler colours come from the group. The search finds a mob by name. Each change is saved at once.
+
+On a server, this screen is for operators of level 4, who also need the mod in their own game.
 
 | Setting | Default | Effect |
 | --- | --- | --- |
@@ -17,14 +19,16 @@ Open the screen with `/spawnblocker config`. Each change is saved at once. To se
 
 ```json title="config/oas/mobs_blocker/mobs_blocker.json"
 {
-  "enabled": true,
-  "removeExistingMobs": true,
-  "commandPermissionLevel": 4,
-  "rules": {
-    "preset:monsters": ["natural"],
-    "minecraft:zombie": ["none"]
+  "general": {
+    "enabled": true,
+    "removeExistingMobs": true,
+    "commandPermissionLevel": 4,
+    "rules": {
+      "preset:monsters": ["natural"],
+      "minecraft:zombie": []
+    }
   }
 }
 ```
 
-It is read again while the server runs. In `rules`, a mob is written with its full name, a group with `preset:` in front, and every mob with `global_settings`.
+It can be edited while the server runs: it applies as soon as it is saved. An empty list, `[]`, is the rule `none`. In `rules`, a mob is written with its full name, a group with `preset:` in front, and every mob with `global_settings`.

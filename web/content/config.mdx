@@ -4,7 +4,9 @@ description: "Dans l’écran du jeu, ou à la main dans le fichier."
 icon: Adjustments
 ---
 
-Ouvrez l’écran avec `/spawnblocker config`. Chaque changement est gardé tout de suite. Pour voir cet écran sur un serveur, mettez aussi le mod dans votre jeu.
+Ouvrez l’écran avec `/oas mobs_blocker`, ou avec le bouton OAS du menu pause. Chaque mob et chaque groupe a sa ligne, avec un bouton par façon d’arriver : rouge, c’est bloqué, vert, ça passe, et les couleurs pâles viennent du groupe. La recherche trouve un mob par son nom. Chaque changement est gardé tout de suite.
+
+Sur un serveur, cet écran est pour les opérateurs de niveau 4, qui doivent aussi avoir le mod dans leur jeu.
 
 | Réglage | Au départ | Effet |
 | --- | --- | --- |
@@ -17,14 +19,16 @@ Ouvrez l’écran avec `/spawnblocker config`. Chaque changement est gardé tout
 
 ```json title="config/oas/mobs_blocker/mobs_blocker.json"
 {
-  "enabled": true,
-  "removeExistingMobs": true,
-  "commandPermissionLevel": 4,
-  "rules": {
-    "preset:monsters": ["natural"],
-    "minecraft:zombie": ["none"]
+  "general": {
+    "enabled": true,
+    "removeExistingMobs": true,
+    "commandPermissionLevel": 4,
+    "rules": {
+      "preset:monsters": ["natural"],
+      "minecraft:zombie": []
+    }
   }
 }
 ```
 
-Il est relu pendant que le serveur tourne. Dans `rules`, un mob s’écrit avec son nom complet, un groupe avec `preset:` devant, et tous les mobs avec `global_settings`.
+Il se modifie pendant que le serveur tourne : il compte dès qu’il est enregistré. Une liste vide, `[]`, est la règle `none`. Dans `rules`, un mob s’écrit avec son nom complet, un groupe avec `preset:` devant, et tous les mobs avec `global_settings`.
