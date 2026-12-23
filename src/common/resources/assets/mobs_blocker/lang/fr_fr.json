@@ -46,5 +46,8 @@
   "mobs_blocker.group.water": "Animaux de l'eau",
   "mobs_blocker.group.water.tooltip": "Poulpes, dauphins, poulpes luisants...",
   "mobs_blocker.group.misc": "Autres",
-  "mobs_blocker.group.misc.tooltip": "Villageois, golems de fer..."
+  "mobs_blocker.group.misc.tooltip": "Villageois, golems de fer...",
+  "modmenu.nameTranslation.mobs_blocker": "Mobs Blocker",
+  "modmenu.summaryTranslation.mobs_blocker": "Choisis quels mobs peuvent apparaître sur ton serveur, et comment : dans la nature, par une cage, un œuf ou une commande.",
+  "modmenu.descriptionTranslation.mobs_blocker": "Choisis quels mobs peuvent apparaître sur ton serveur, et comment : dans la nature, par une cage, un œuf ou une commande."
 }

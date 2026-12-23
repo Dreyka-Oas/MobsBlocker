@@ -12,7 +12,7 @@ updateJSONURL="https://mobs-blocker.persodreykaoas.workers.dev/updates/forge.jso
 logoFile="logo.png"
 authors="${mod_authors}"
 credits="${mod_authors}"
-displayTest="IGNORE_ALL_VERSION"
+displayTest="IGNORE_SERVER_VERSION"
 description='''
 ${mod_description}
 

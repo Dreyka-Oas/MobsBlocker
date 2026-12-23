@@ -46,5 +46,8 @@
   "mobs_blocker.group.water": "Water animals",
   "mobs_blocker.group.water.tooltip": "Squids, dolphins, glow squids...",
   "mobs_blocker.group.misc": "Others",
-  "mobs_blocker.group.misc.tooltip": "Villagers, iron golems..."
+  "mobs_blocker.group.misc.tooltip": "Villagers, iron golems...",
+  "modmenu.nameTranslation.mobs_blocker": "Mobs Blocker",
+  "modmenu.summaryTranslation.mobs_blocker": "Choose which mobs may appear on your server, and how: in nature, from a spawner, from an egg or from a command.",
+  "modmenu.descriptionTranslation.mobs_blocker": "Choose which mobs may appear on your server, and how: in nature, from a spawner, from an egg or from a command."
 }

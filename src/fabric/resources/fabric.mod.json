@@ -21,15 +21,18 @@
   "depends": {
     "fabricloader": ">=${loader_minimum}",
     "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}",
     "oascore": ">=${oascore_version}",
     "fabric-api": ">=${fabric_version}"
   },
-  "recommends": {
-    "java": ">=${java_version}"
-  },
   "custom": {
     "modmenu": {
-      "links": { "modmenu.patreon": "https://www.patreon.com/DreykaOas" }
+      "links": {
+        "modmenu.modrinth": "https://modrinth.com/mod/mobsblocker",
+        "modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/mobblocker",
+        "modmenu.patreon": "https://www.patreon.com/DreykaOas",
+        "modmenu.youtube": "https://www.youtube.com/@OasWork"
+      }
     }
   }
 }
