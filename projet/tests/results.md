@@ -37,3 +37,13 @@ Joining, 2026-12-23: neoforge-1.21.1 with the mod 12/12 (OasCore 1.4.1); without
 | G14 | one French key removed | FAIL unit test of language keys |
 | G15 | a tick handler named in the sources | FAIL `noTickHandlerAndNoPacket` (packets of OasCore not counted) |
 | G16 | jars with the old OasCore | FAIL `jars.py`, 0/26 |
+
+## 2026-12-23, jars with OasCore 1.4.2 inside
+
+| Run | Cells | Result |
+|---|---|---|
+| Server, 55 checks | all 26 | 55/55 each, 0 failed |
+| Game (`client.py`) | all 26 | all checks passed, 0 failed; replayed: cells where the chat did not open at start or a key press was lost, and forge-26.1.2 (settings file left empty by the power cut of 14:00, backed up by OasCore, defaults written) |
+| Upgrade from the published 1.2.0 (`upgrade.py`) | neoforge-1.21.1 | 6/6, rules and world kept |
+| 1, 10, 50 connected players, mobs and rule changes (`load.py`, seed 465382) | neoforge-1.21.1 | 13/13, 0 failed; 9, 11, 19 ms per tick |
+| Beside his other mods (`beside.py`: Vein Vantage 3.1.0, Custom Clear Lag 1.2.0) | neoforge-1.21.1 | other mods 4/4, 0 failed |
