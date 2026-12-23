@@ -25,12 +25,12 @@ def visit(c,port,cfg,ok):
                     way=rnd.choice(WAYS); c(f'spawnblocker add {mob} {way}'); want.setdefault(mob,set()).add(way)
                 for _ in range(3): c(f'execute at @r run summon minecraft:{rnd.choice(MOBS)} ~{rnd.randint(-6,6)} ~1 ~{rnd.randint(-6,6)}')
             time.sleep(8)
-            got={k:set(x) for k,x in server.settings(cfg)['rules'].items()}
-            ok(f'{n} joueurs : aucune regle perdue',got=={k:x for k,x in want.items() if x},(want,got))
+            got={k:set(WAYS) if x==['all'] else set(x) for k,x in server.settings(cfg)['rules'].items()}
+            ok(f'{n} joueurs : aucune regle perdue',got=={k:x for k,x in want.items() if x},{k:(want.get(k),got.get(k)) for k in set(want)|set(got) if want.get(k)!=got.get(k)})
             refused=[m for m,x in want.items() if 'command' in x]
             ok(f'{n} joueurs : refus tenu',all('blocks this command' in c(f'execute at @r run summon {m}') or 'blocks this command' in c(f'summon {m} 0 100 0') for m in refused),refused)
             ok(f'{n} joueurs toujours la',online()==n,online())
-            q=c('tick query'); m=re.search(r'Average time per tick: ([\d.]+)',q); print(f'{n} players, {c("execute if entity @e[type=!player]")}, {m[1] if m else q} ms per tick',flush=True)
+            q=c('tick query'); m=re.search(r'Average time per tick: ([\d.]+)',q); print(f'{n} players, {c("execute if entity @e[type=!player]")}, {m[1]+' ms per tick' if m else 'no tick query before 1.20.3'}',flush=True)
     finally:
         bots.stdin.close(); bots.wait(30)
 res=server.run(cell,visit,keep=True,shift=600)[1]

@@ -47,3 +47,9 @@ Joining, 2026-12-23: neoforge-1.21.1 with the mod 12/12 (OasCore 1.4.1); without
 | Upgrade from the published 1.2.0 (`upgrade.py`) | neoforge-1.21.1 | 6/6, rules and world kept |
 | 1, 10, 50 connected players, mobs and rule changes (`load.py`, seed 465382) | neoforge-1.21.1 | 13/13, 0 failed; 9, 11, 19 ms per tick |
 | Beside his other mods (`beside.py`: Vein Vantage 3.1.0, Custom Clear Lag 1.2.0) | neoforge-1.21.1 | other mods 4/4, 0 failed |
+
+Joining, jars with OasCore 1.4.2: fabric-1.20.1, forge-1.20.1, neoforge-1.21.1 and neoforge-26.4.1, 12/12 with the mod and 3/3 without it, 0 failed.
+
+Pictures (`shots.py`), 2026-12-23: shots read for all 26 cells, English and French: the refused `/summon` says the mob is blocked and the settings screen opens. Replayed: pictures taken before a slow screen had opened.
+
+Players load (`load.py`, 1, 10, 50 players), 2026-12-23: fabric-1.20.1 13/13 (seed 652597), neoforge-1.21.1 13/13, forge-26.1.2 13/13 (seed 961336, newest game the test bots speak). First fabric run read the word `all` in the file as a lost rule: test fixed, same seed replayed.
