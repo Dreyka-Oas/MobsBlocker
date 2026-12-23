@@ -20,11 +20,12 @@ import oas.mobs_blocker.MobsBlocker;
  */
 final class OldSettings {
     private static final String RULES = "rules";
+    private static final String EVERYTHING = "all";
     private static final Map<String, String> SAME_VALUE = Map.of(
         "enabled", "enabled",
         "remove_existing_mobs", "removeExistingMobs",
         "command_permission_level", "commandPermissionLevel");
-    private static final List<String> KNOWN = List.of("all", "natural", "!natural", "spawner", "!spawner", "egg", "!egg", "command", "!command");
+    private static final List<String> KNOWN = List.of(EVERYTHING, "natural", "!natural", "spawner", "!spawner", "egg", "!egg", "command", "!command");
 
     private OldSettings() {
     }
@@ -106,7 +107,7 @@ final class OldSettings {
         old.forEach(word -> words.add(word.getAsString()));
         words.retainAll(KNOWN);
         JsonArray kinds = new JsonArray();
-        if (words.contains("all")) {
+        if (words.contains(EVERYTHING)) {
             return everything();
         }
         words.stream().filter(word -> word.startsWith("!")).findFirst().ifPresentOrElse(kinds::add, () -> words.forEach(kinds::add));
@@ -115,7 +116,7 @@ final class OldSettings {
 
     private static JsonArray everything() {
         JsonArray all = new JsonArray();
-        all.add("all");
+        all.add(EVERYTHING);
         return all;
     }
 }

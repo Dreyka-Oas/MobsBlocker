@@ -13,8 +13,9 @@ import oas.mobs_blocker.config.BlockerOptions;
 
 /** The rules as they are typed and shown in chat. */
 final class RuleWords {
+    static final String EVERYTHING = "all";
     static final List<String> ALL = List.of(
-        "all", "spawner", "!spawner", "egg", "!egg", "command", "!command", "natural", "!natural"
+        EVERYTHING, "spawner", "!spawner", "egg", "!egg", "command", "!command", "natural", "!natural"
     );
     /** An exception: nothing is blocked, whatever the group or the global rule says. */
     static final String NONE = "none";
@@ -44,7 +45,7 @@ final class RuleWords {
     }
 
     static boolean standsAlone(String word) {
-        return word.equals("all") || word.equals(NONE) || word.startsWith("!");
+        return word.equals(EVERYTHING) || word.equals(NONE) || word.startsWith("!");
     }
 
     static String display(Set<SpawnKind> kinds) {
@@ -52,7 +53,7 @@ final class RuleWords {
             return "[" + NONE + "]";
         }
         if (kinds.size() == SpawnKind.values().length) {
-            return "[all]";
+            return "[" + EVERYTHING + "]";
         }
         return Arrays.stream(SpawnKind.values()).filter(kinds::contains).map(SpawnKind::rule).collect(Collectors.joining(", ", "[", "]"));
     }
