@@ -23,6 +23,7 @@ import oas.mobs_blocker.compat.CommandParts;
 import oas.mobs_blocker.compat.Names;
 import oas.mobs_blocker.config.BlockerOptions;
 
+/** The command /spawnblocker: its words, and the changes it makes to the rules. */
 public final class SpawnBlockerCommand {
     private static final String MOB = "mob_id";
     private static final String CATEGORY = "category";
@@ -41,7 +42,7 @@ public final class SpawnBlockerCommand {
                 .then(mob(false).executes(context -> remove(context, Names.entityId(context, MOB))))
                 .then(Commands.literal("preset").then(category().executes(context -> remove(context, presetKey(context)))))
                 .then(Commands.literal("global").executes(context -> remove(context, BlockerOptions.GLOBAL))))
-            .then(simple("list", SpawnBlockerCommand::list))
+            .then(simple("list", RuleList::show))
             .then(simple("config", source -> {
                 source.sendSuccess(() -> Messages.text(source, "config", "/oas " + MobsBlocker.MOD_ID), false);
                 return 1;
@@ -61,7 +62,7 @@ public final class SpawnBlockerCommand {
     private static RequiredArgumentBuilder<CommandSourceStack, ?> mob(boolean anyEntity) {
         return Commands.argument(MOB, Names.entityIdArgument()).suggests(CommandParts.suggestions(builder -> anyEntity
             ? RuleSuggestions.names(BuiltInRegistries.ENTITY_TYPE.keySet().stream().map(Object::toString), builder)
-            : RuleSuggestions.names(BlockerOptions.RULES.get().keySet().stream().filter(SpawnBlockerCommand::isEntity), builder)));
+            : RuleSuggestions.names(BlockerOptions.RULES.get().keySet().stream().filter(RuleList::isEntity), builder)));
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> category() {
@@ -79,12 +80,8 @@ public final class SpawnBlockerCommand {
         return BlockerOptions.GROUP_PREFIX + StringArgumentType.getString(context, CATEGORY);
     }
 
-    private static boolean isEntity(String key) {
-        return !key.startsWith(BlockerOptions.GROUP_PREFIX) && !key.equals(BlockerOptions.GLOBAL);
-    }
-
     private static int update(CommandSourceStack source, String key, String text) {
-        if (key.startsWith(BlockerOptions.GROUP_PREFIX) && !BlockerOptions.GROUPS.contains(shortName(key))) {
+        if (key.startsWith(BlockerOptions.GROUP_PREFIX) && !BlockerOptions.GROUPS.contains(RuleList.shortName(key))) {
             source.sendFailure(Messages.text(source, "unknown_group", String.join(", ", BlockerOptions.GROUPS)));
             return 0;
         }
@@ -96,17 +93,17 @@ public final class SpawnBlockerCommand {
             return 0;
         }
         all.put(key, kinds.get());
-        return save(source, all, Messages.text(source, "updated", displayName(source, key), RuleWords.display(kinds.get())));
+        return save(source, all, Messages.text(source, "updated", RuleList.displayName(source, key), RuleWords.display(kinds.get())));
     }
 
     private static int remove(CommandContext<CommandSourceStack> context, String key) {
         CommandSourceStack source = context.getSource();
         Map<String, Set<SpawnKind>> all = new TreeMap<>(BlockerOptions.RULES.get());
         if (all.remove(key) == null) {
-            source.sendFailure(Messages.text(source, "nothing_to_remove", shortName(key)));
+            source.sendFailure(Messages.text(source, "nothing_to_remove", RuleList.shortName(key)));
             return 0;
         }
-        return save(source, all, Messages.text(source, "removed", shortName(key)));
+        return save(source, all, Messages.text(source, "removed", RuleList.shortName(key)));
     }
 
     private static int save(CommandSourceStack source, Map<String, Set<SpawnKind>> rules, Component done) {
@@ -116,46 +113,5 @@ public final class SpawnBlockerCommand {
         }
         source.sendSuccess(() -> done, false);
         return 1;
-    }
-
-    private static int list(CommandSourceStack source) {
-        if (!BlockerOptions.ENABLED.get()) {
-            source.sendSuccess(() -> Messages.text(source, "list.disabled"), false);
-        }
-        Map<String, Set<SpawnKind>> rules = BlockerOptions.RULES.get();
-        if (rules.isEmpty()) {
-            source.sendSuccess(() -> Messages.text(source, "list.empty"), false);
-            return 1;
-        }
-        source.sendSuccess(() -> Messages.text(source, "list.title"), false);
-        if (rules.containsKey(BlockerOptions.GLOBAL)) {
-            source.sendSuccess(() -> Messages.text(source, "list.global", RuleWords.display(rules.get(BlockerOptions.GLOBAL))), false);
-        }
-        rules.forEach((key, kinds) -> {
-            if (key.startsWith(BlockerOptions.GROUP_PREFIX)) {
-                String group = shortName(key).toUpperCase(Locale.ROOT);
-                source.sendSuccess(() -> Messages.text(source, "list.preset", group, RuleWords.display(kinds)), false);
-            }
-        });
-        rules.forEach((key, kinds) -> {
-            if (isEntity(key)) {
-                source.sendSuccess(() -> Component.literal("§7- §f" + key + " §b" + RuleWords.display(kinds)), false);
-            }
-        });
-        return 1;
-    }
-
-    private static String shortName(String key) {
-        return key.replace(BlockerOptions.GROUP_PREFIX, "");
-    }
-
-    private static String displayName(CommandSourceStack source, String key) {
-        if (key.equals(BlockerOptions.GLOBAL)) {
-            return Messages.get(source, "name.global");
-        }
-        if (key.startsWith(BlockerOptions.GROUP_PREFIX)) {
-            return Messages.get(source, "name.preset", shortName(key));
-        }
-        return "§f" + key;
     }
 }
