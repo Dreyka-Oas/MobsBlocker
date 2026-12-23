@@ -1,6 +1,6 @@
 """What crosses the network with a real player, and start-up of his game, neoforge-1.21.1: packets.py <old jar> <new jar> [runs]. A relay between game and server counts every packet."""
 import datetime, glob, json, os, re, shutil, socket, statistics, subprocess, sys, threading, time, zlib
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.dirname(HERE)]; sys.dont_write_bytecode=True
 import perf, server
 MINE=re.compile(r'^(mobs_blocker|oascore):'); NAME=re.compile(r'^[a-z0-9_.-]+:[a-z0-9_./-]+$'); SHAKE=re.compile(r'^(minecraft:(un)?register|c:|neoforge:)')
 def mc(*a): return subprocess.run(['mcweb',*map(str,a)],capture_output=True,text=True).stdout
@@ -71,7 +71,7 @@ def play(jar,new,runs,got):
             step('screen',screen,4); mc('shot',f'{perf.BASE}/screen-{r["jar"]}.png'); c(f'deop {who}')
             r['load']=os.getloadavg()[0]; mc('stop'); relay.door.close(); got.append(r); print(json.dumps(r),flush=True); time.sleep(3)
     d=f'{perf.BASE}/{perf.CELL}'; shutil.rmtree(d+'/config/oas',ignore_errors=True)
-    for x in server.run(perf.CELL,visit,jar=jar,keep=True,shift=700)[1]:
+    for x in server.run(perf.CELL,visit,jar=jar,shift=700)[1]:
         if not x[1]: print('ERROR',x[2],flush=True)
 if __name__=='__main__':
     old,new=sys.argv[1:3]; runs=int(sys.argv[3]) if len(sys.argv)>3 else 3; os.makedirs(perf.BASE,exist_ok=True); perf.agent(); got=[]

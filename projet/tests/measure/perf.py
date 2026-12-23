@@ -1,8 +1,8 @@
 """Speed, start-up and memory of two jars on the same server, neoforge-1.21.1: perf.py <old jar> <new jar> [runs]. One core each time, jars in turn, one JSON line per run; the first pair makes the world and is thrown away."""
 import datetime, json, os, re, shutil, statistics, subprocess, sys, time
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.dirname(HERE)]; sys.dont_write_bytecode=True
 import server
-CELL='neoforge-1.21.1'; BASE='/tmp/mobsblocker-perf'; server.BASE=BASE; JDK='/usr/lib/jvm/java-21-openjdk/bin'; HERE=os.path.dirname(os.path.abspath(__file__))
+CELL='neoforge-1.21.1'; BASE='/tmp/mobsblocker-perf'; server.BASE=BASE; JDK='/usr/lib/jvm/java-21-openjdk/bin'
 SPAWNED=['zombie','pig','skeleton','cow','creeper','sheep','spider','bat']; WARM,TICKS,TOTAL=2400,3000,12000
 def agent():
     out=f'{BASE}/agent'; shutil.rmtree(out,ignore_errors=True); os.makedirs(out)
@@ -59,7 +59,7 @@ def measure(jar,new):
         set_rules(c,new,{}); sprint(c,TOTAL-WARM-2*TICKS); c('scoreboard players set on perf 0'); c('kill @e[type=!player]'); time.sleep(3); got['mem_10min']=mem()
     d=f'{BASE}/{CELL}'; shutil.rmtree(d+'/config/oas',ignore_errors=True); shutil.rmtree(d+'/logs',ignore_errors=True); pack(d)
     core=int(subprocess.run(['mcweb','cores','1'],capture_output=True,text=True).stdout.split(',')[0]); os.sched_setaffinity(0,{core})
-    try: res=server.run(CELL,visit,jar=jar,keep=True,shift=700)[1]
+    try: res=server.run(CELL,visit,jar=jar,shift=700)[1]
     finally: os.sched_setaffinity(0,range(os.cpu_count()))
     got['load']=os.getloadavg()[0]; got['core']=core
     for x in res:

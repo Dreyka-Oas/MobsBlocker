@@ -1,4 +1,4 @@
-# Results of Mobs Blocker
+# Test results
 
 ## 2026-12-23, 1.3.0 on the jars of 2026-12-20 (OasCore 1.4.0 inside), before any change
 
@@ -97,3 +97,5 @@ GPU: not needed, the mod draws nothing of its own (the screen is OasCore's).
 With OasCore 1.4.3 and settings kept to level 4 (1.21.1, fabric, neoforge, forge): an operator of level 2 is refused (seen failing on the jar before, `OP_LEVEL=2 client.py --forged`), made-up player 16/16 per loader.
 Game suite on the new jars: fabric-1.20.1, neoforge-1.21.1, forge-26.4.1 12/12.
 Server suite on all 26 new jars: 55/55 per jar.
+
+After the code was tidied and the test scripts split, 2026-12-23, all 26 jars built again: unit tests 10/10 on fabric-1.21.1, jars 26/26, server 55/55 and game 12/12 on fabric-1.20.1, neoforge-1.21.1 and forge-26.4.1, made-up player 16/16, upgrade 6/6 and load 13/13 on neoforge-1.21.1. `measure/perf.py` and `measure/packets.py` were only loaded, not run in full.
