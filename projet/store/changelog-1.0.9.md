@@ -1,0 +1,4 @@
+- New mod icon.
+- Messages of the server log are in English, and there are fewer of them.
+- Needs NeoForge 21.4.101 or newer.
+- Mobs are blocked as in 1.0.8.

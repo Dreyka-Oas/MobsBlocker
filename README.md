@@ -1,11 +1,23 @@
 # Mobs Blocker
 
+<img src="src/common/resources/logo.png" width="128" alt="Mobs Blocker icon">
+
 Choose which mobs may appear on your server, and how: in nature, from a spawner, from an egg or from a command. Set it
 from a screen in the game, with commands, or in a file.
 
+**Required:** [Fabric API](https://modrinth.com/mod/fabric-api) on Fabric only.
+[OasCore](https://github.com/Dreyka-Oas/OasCore), which holds the settings, is inside the jar.
+
 Server side: players do not need the mod to join. A player who has it also gets the settings screen.
 
-Guide with films, command maker and every setting: https://mobs-blocker.persodreykaoas.workers.dev
+| Without the mod | Monsters blocked |
+|---|---|
+| ![A village at night, monsters everywhere](web/public/assets/img/night-with-pc.webp) | ![The same village at night, no monster](web/public/assets/img/night-without-pc.webp) |
+
+[Guide with films and command maker](https://mobs-blocker.persodreykaoas.workers.dev) ·
+[Modrinth](https://modrinth.com/mod/mobsblocker) ·
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/mobblocker) ·
+[Support on Patreon](https://www.patreon.com/DreykaOas)
 
 ## Versions
 
@@ -16,7 +28,7 @@ Guide with films, command maker and every setting: https://mobs-blocker.persodre
 | 26.1.2, 26.2, 26.3 | yes | yes | yes |
 | 26.4.1 | yes | yes (NeoForge beta) | yes |
 
-Fabric needs [Fabric API](https://modrinth.com/mod/fabric-api).
+Put the jar of your Minecraft version and loader in the `mods` folder of the server, or of your own game to play alone.
 
 ## Commands
 
@@ -40,7 +52,7 @@ The rules of a mob win over those of its group, and those of a group win over th
 | `all` | everything, mobs already in the world included |
 | `natural` | nature: darkness, new land, structures |
 | `spawner` | spawners |
-| `egg` | spawn eggs |
+| `egg` | spawn eggs, by hand or from a dispenser |
 | `command` | `/summon` without NBT data |
 | `!natural`, `!spawner`, `!egg`, `!command` | everything except that one |
 | `none` | nothing: an exception to the group or global rules |
@@ -72,13 +84,11 @@ applies as soon as it is saved.
 The rules of older versions (`config/oas/mobs_blocker.json`, `config/spawnblocker.json`, `config/oas_work/mobs.oas`) are
 taken over at the first start.
 
-[OasCore](https://github.com/Dreyka-Oas/OasCore), which holds the settings, is inside the jar: nothing more to install.
-
 ## Build
 
 OasCore first: `./gradlew publishToMavenLocal` in its own folder.
 
-Java 25, plus Java 8, 17 and 21 for the older Minecraft versions.
+Java 25, plus Java 17 and 21 for the older Minecraft versions.
 
 ```
 ./gradlew assemble                  # every version, jars in build/jars
@@ -87,6 +97,10 @@ Java 25, plus Java 8, 17 and 21 for the older Minecraft versions.
 
 `src/common` holds the mod, `src/<loader>` its entry points, `src/compat` the few lines that change from one Minecraft
 version to another; `versions/<loader>/<version>/gradle.properties` says which of them a jar takes.
+
+## Bugs and ideas
+
+[Open an issue](https://github.com/Dreyka-Oas/MobsBlocker/issues) with your Minecraft version, your loader and the log.
 
 ## License
 
