@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
+/** What the game proposes while a command is typed. */
 final class RuleSuggestions {
     private RuleSuggestions() {
     }
@@ -29,16 +30,9 @@ final class RuleSuggestions {
         if (typed.stream().anyMatch(RuleWords::standsAlone)) {
             return builder.buildFuture();
         }
-        for (String rule : RuleWords.ALL) {
-            offer(builder, before, word, typed, rule);
-        }
-        offer(builder, before, word, typed, RuleWords.NONE);
+        Stream.concat(RuleWords.ALL.stream(), Stream.of(RuleWords.NONE))
+            .filter(rule -> rule.startsWith(word) && !typed.contains(rule) && (typed.isEmpty() || !RuleWords.standsAlone(rule)))
+            .forEach(rule -> builder.suggest(before + rule));
         return builder.buildFuture();
-    }
-
-    private static void offer(SuggestionsBuilder builder, String before, String word, List<String> typed, String rule) {
-        if (rule.startsWith(word) && !typed.contains(rule) && (typed.isEmpty() || !RuleWords.standsAlone(rule))) {
-            builder.suggest(before + rule);
-        }
     }
 }
