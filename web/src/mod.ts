@@ -15,5 +15,5 @@ export const mod = {
   /** Labels on the left and right of every before/after film. */
   compare: { fr: ['Sans règle', 'Avec la règle'], en: ['No rule', 'With the rule'] },
   /** The mod's own CurseForge page; without one the button opens the author's page. */
-  curseforge: undefined as string | undefined,
+  curseforge: 'https://www.curseforge.com/minecraft/mc-mods/mobblocker' as string | undefined,
 };
