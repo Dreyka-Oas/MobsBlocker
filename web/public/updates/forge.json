@@ -1,0 +1,50 @@
+{
+  "homepage": "https://mobs-blocker.persodreykaoas.workers.dev",
+  "promos": {
+    "1.20.1-latest": "1.3.0",
+    "1.20.1-recommended": "1.3.0",
+    "1.21.1-latest": "1.3.0",
+    "1.21.1-recommended": "1.3.0",
+    "1.21.4-latest": "1.3.0",
+    "1.21.4-recommended": "1.3.0",
+    "1.21.8-latest": "1.3.0",
+    "1.21.8-recommended": "1.3.0",
+    "1.21.11-latest": "1.3.0",
+    "1.21.11-recommended": "1.3.0",
+    "26.1.2-latest": "1.3.0",
+    "26.1.2-recommended": "1.3.0",
+    "26.2-latest": "1.3.0",
+    "26.2-recommended": "1.3.0",
+    "26.3-latest": "1.3.0",
+    "26.3-recommended": "1.3.0",
+    "26.4.1-latest": "1.3.0",
+    "26.4.1-recommended": "1.3.0"
+  },
+  "1.20.1": {
+    "1.3.0": "Settings screen, rule \"none\", Fabric, NeoForge and Forge up to 26.4.1. Old rules are taken over."
+  },
+  "1.21.1": {
+    "1.3.0": "Settings screen, rule \"none\", Fabric, NeoForge and Forge up to 26.4.1. Old rules are taken over."
+  },
+  "1.21.4": {
+    "1.3.0": "Settings screen, rule \"none\", Fabric, NeoForge and Forge up to 26.4.1. Old rules are taken over."
+  },
+  "1.21.8": {
+    "1.3.0": "Settings screen, rule \"none\", Fabric, NeoForge and Forge up to 26.4.1. Old rules are taken over."
+  },
+  "1.21.11": {
+    "1.3.0": "Settings screen, rule \"none\", Fabric, NeoForge and Forge up to 26.4.1. Old rules are taken over."
+  },
+  "26.1.2": {
+    "1.3.0": "Settings screen, rule \"none\", Fabric, NeoForge and Forge up to 26.4.1. Old rules are taken over."
+  },
+  "26.2": {
+    "1.3.0": "Settings screen, rule \"none\", Fabric, NeoForge and Forge up to 26.4.1. Old rules are taken over."
+  },
+  "26.3": {
+    "1.3.0": "Settings screen, rule \"none\", Fabric, NeoForge and Forge up to 26.4.1. Old rules are taken over."
+  },
+  "26.4.1": {
+    "1.3.0": "Settings screen, rule \"none\", Fabric, NeoForge and Forge up to 26.4.1. Old rules are taken over."
+  }
+}
