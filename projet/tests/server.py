@@ -16,7 +16,7 @@ def get(url,path):
         r=urllib.request.Request(url,headers={'User-Agent':'mod-test'}); open(path+'.p','wb').write(urllib.request.urlopen(r,timeout=120).read()); os.rename(path+'.p',path)
 class Rcon:
     def __init__(s,port):
-        s.s=socket.create_connection(('127.0.0.1',port),timeout=90); s.n=0; s.send(3,'x')
+        s.s=socket.create_connection(('127.0.0.1',port),timeout=int(os.environ.get('TEST_WAIT',90))); s.n=0; s.send(3,'x')
     def post(s,t,b):
         s.n+=1; d=struct.pack('<ii',s.n,t)+b.encode()+b'\0\0'; s.s.sendall(struct.pack('<i',len(d))+d)
     def send(s,t,b):

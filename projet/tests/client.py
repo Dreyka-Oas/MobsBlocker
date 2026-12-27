@@ -45,7 +45,7 @@ def play(cell):
     out=mc('play',v,l,f'{ROOT}/build/jars/mobs_blocker-{l}-{v}-{VERSION}.jar','--lock','--rule','spawn_mobs=true','--new','--wait','240')
     if not started(out): return [('demarrage',False,out[-300:]+log()[-500:])]
     inst=next((os.path.dirname(m) for m in glob.glob(os.path.expanduser('~/.local/share/mcweb/instances/*/.mcweb-slot'),include_hidden=True) if open(m).read().strip()==SLOT),''); cfg=inst+'/config/oas/mobs_blocker/mobs_blocker.json'
-    if not os.path.isdir(inst): return [('dossier',False,inst)]
+    if not os.path.isdir(inst): mc('stop'); return [('dossier',False,f'slot={SLOT} log={LOG}')]
     ok('config cree',until(lambda:os.path.exists(cfg),5)); time.sleep(1.5)
     rules=lambda: json.load(open(cfg))['general']['rules']
     shot=lambda n: mc('shot',f'{SHOTS}/{cell}-{n}.png')
