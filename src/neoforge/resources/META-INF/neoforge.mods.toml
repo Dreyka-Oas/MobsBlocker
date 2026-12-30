@@ -10,6 +10,7 @@ displayName="${mod_name}"
 displayURL="https://mobs-blocker.persodreykaoas.workers.dev"
 updateJSONURL="https://mobs-blocker.persodreykaoas.workers.dev/updates/neoforge.json"
 logoFile="logo.png"
+logoBlur=false
 authors="${mod_authors}"
 credits="${mod_authors}"
 description='''
