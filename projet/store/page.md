@@ -80,4 +80,4 @@ operators of level 4 may use it. The file is `config/oas/mobs_blocker/mobs_block
 
 Found a bug or have an idea? [Open an issue](https://github.com/Dreyka-Oas/MobsBlocker/issues).
 
-<sub>[Guide and command maker](https://mobs-blocker.persodreykaoas.workers.dev) · [Modrinth](https://modrinth.com/mod/mobsblocker) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/mobblocker) · [Source](https://github.com/Dreyka-Oas/MobsBlocker) · [Support on Patreon](https://www.patreon.com/DreykaOas)</sub>
+[Guide and command maker](https://mobs-blocker.persodreykaoas.workers.dev) · [Modrinth](https://modrinth.com/mod/mobsblocker) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/mobblocker) · [Source](https://github.com/Dreyka-Oas/MobsBlocker) · [Support on Patreon](https://www.patreon.com/DreykaOas)
