@@ -1,5 +1,7 @@
 """The 55 checks of server.py on one server, in order: each part starts from the rules left by the one before."""
-import json, os, re, shutil, time
+import json, os, re, shutil, sys, time
+sys.path.append(os.path.expanduser('~/projets/oas/outils/mcweb'))
+from game_clock import Clock
 AT='8 200 8 {NoAI:1b,NoGravity:1b,PersistenceRequired:1b}'
 ANIMALS=['cow','pig','sheep','chicken','rabbit','horse','wolf','fox','goat','donkey','llama']
 def settings(file):
@@ -14,21 +16,26 @@ def until(f,t=20):
     return False
 class World:
     """The world of the running server `s`, asked through its console `c`."""
-    def __init__(w,s,ok): w.s=s; w.ok=ok; w.c=s.boot(1)
+    def __init__(w,s,ok): w.s=s; w.ok=ok; w.c=s.boot(1); w.wait=Clock(lambda command:w.c(command)).wait
+    def by_hand(w,text):
+        said=lambda:w.s.log(1).count(os.path.basename(w.s.cfg)+':'); n=said(); open(w.s.cfg,'w').write(text); until(lambda:said()>n,2.5); time.sleep(.3); w.wait(.2)
     def loaded(w): return until(lambda:'passed' in w.c('execute if loaded 8 200 8').lower())
     def count(w,t):
         m=re.search(r'(?:count|nombre)\D*(\d+)',w.c(f'execute if entity @e[type={t}]'),re.I); return int(m[1]) if m else 0
-    def summon(w,t,at='8 200 8'): w.c(f'kill @e[type={t}]'); until(lambda:w.count(t)==0,5); w.c(f'summon {t} {at}'); time.sleep(.3); return w.count(t)
+    def summon(w,t,at='8 200 8'): w.c(f'kill @e[type={t}]'); until(lambda:w.count(t)==0,5); w.c(f'summon {t} {at}'); w.wait(.3); return w.count(t)
     def egg(w,t):
         w.c(f'kill @e[type={t}]'); until(lambda:w.count(t)==0,5); n='Count:1b' if w.s.rank==0 else 'count:1'
-        w.c('setblock 8 200 8 air'); w.c('setblock 8 199 8 air'); w.c(f'setblock 8 200 8 dispenser[facing=up]{{Items:[{{Slot:0b,id:"minecraft:{t}_spawn_egg",{n}}}]}}'); w.c('setblock 8 199 8 redstone_block'); time.sleep(1); k=w.count(t); w.c('setblock 8 199 8 air'); w.c('setblock 8 200 8 air'); return k
-    def land(w,x):
+        w.c('setblock 8 200 8 air'); w.c('setblock 8 199 8 air'); w.c(f'setblock 8 200 8 dispenser[facing=up]{{Items:[{{Slot:0b,id:"minecraft:{t}_spawn_egg",{n}}}]}}'); w.c('setblock 8 199 8 redstone_block'); w.wait(1); k=w.count(t); w.c('setblock 8 199 8 air'); w.c('setblock 8 200 8 air'); return k
+    def land(w,x,wanted):
         w.c('kill @e[type=!player]'); w.c(f'forceload add {x} 48 {x+255} 303')
         g=until(lambda:'passed' in w.c(f'execute if loaded {x+250} 100 300').lower() and 'passed' in w.c(f'execute if loaded {x+8} 100 56').lower(),200); m=0
-        for _ in range(12): m=max(m,sum(w.count(a) for a in ANIMALS)); time.sleep(.5)
+        for _ in range(12): 
+            m=max(m,sum(w.count(a) for a in ANIMALS))
+            if m and wanted: break
+            time.sleep(.5)
         return m if g else -1
     def restart(w,rules,remove):
-        w.s.stop(w.c); change(w.s.cfg,rules=rules,removeExistingMobs=remove); w.c=w.s.boot(3); w.loaded(); time.sleep(3)
+        w.s.stop(w.c); change(w.s.cfg,rules=rules,removeExistingMobs=remove); w.c=w.s.boot(3); w.loaded(); until(lambda:w.count('zombie')==1,10); w.wait(1)
 def start(w):
     """Default settings, and a loaded place where nothing spawns by itself."""
     w.ok('config cree',os.path.exists(w.s.cfg)); j=settings(w.s.cfg) if os.path.exists(w.s.cfg) else {}
@@ -48,7 +55,7 @@ def ways_and_groups(w):
     w.c('spawnblocker add husk egg'); w.ok('egg bloque oeuf',w.egg('husk')==0); w.ok('egg laisse /summon',w.summon('husk')==1)
     w.c('spawnblocker preset monsters all'); w.ok('preset bloque',w.summon('creeper')==0); w.ok('preset laisse vache',w.summon('cow')==1)
     w.c('spawnblocker add creeper none'); w.ok('exception none',w.summon('creeper')==1)
-    w.c('spawnblocker global all'); w.ok('global bloque vache',w.summon('cow')==0); w.c('summon armor_stand 8 200 8'); time.sleep(.3); w.ok('global laisse armor_stand',w.count('armor_stand')>=1)
+    w.c('spawnblocker global all'); w.ok('global bloque vache',w.summon('cow')==0); w.c('summon armor_stand 8 200 8'); w.wait(.3); w.ok('global laisse armor_stand',w.count('armor_stand')>=1)
     r=w.c('spawnblocker list'); w.ok('list','minecraft:husk' in r and 'MONSTERS' in r,r); r=w.c('spawnblocker config'); w.ok('config dit ou aller','/oas mobs_blocker' in r,r); r=w.c('spawnblocker preset nothing all'); w.ok('groupe inconnu','nknown' in r,r)
     r=w.c('spawnblocker add husk blabla'); w.ok('regle inconnue','nknown' in r,r)
 def file_by_hand(w):
@@ -56,18 +63,18 @@ def file_by_hand(w):
     w.ok('json suit',settings(w.s.cfg)['rules'].get('minecraft:husk')==['egg'],open(w.s.cfg).read())
     change(w.s.cfg,rules={'minecraft:cow':['all']}); w.ok('fichier relu seul',until(lambda:'cow' in w.c('spawnblocker list') and 'husk' not in w.c('spawnblocker list')) and w.summon('cow')==0 and w.summon('zombie')==1)
     change(w.s.cfg,enabled=False); w.ok('mod eteint',until(lambda:'switched off' in w.c('spawnblocker list')) and w.summon('cow')==1)
-    good=open(w.s.cfg).read(); open(w.s.cfg,'w').write('{oops'); time.sleep(2.5); w.ok('fichier casse sans effet','cow' in w.c('spawnblocker list')); open(w.s.cfg,'w').write(good); change(w.s.cfg,enabled=True,rules={}); until(lambda:'No active' in w.c('spawnblocker list'))
+    good=open(w.s.cfg).read(); w.by_hand('{oops'); w.ok('fichier casse sans effet','cow' in w.c('spawnblocker list')); open(w.s.cfg,'w').write(good); change(w.s.cfg,enabled=True,rules={}); until(lambda:'No active' in w.c('spawnblocker list'))
 def riders(w):
     """A jockey made by a refused mob, and a rider let in whose mount is refused."""
-    w.c('spawnblocker add chicken all'); w.c('kill @e[type=!player]'); time.sleep(1.5)
-    w.c('summon zombie 8 200 8 {NoAI:1b,NoGravity:1b}'); time.sleep(.2)
-    w.c('kill @e[type=zombie]'); time.sleep(1.2); w.c('summon chicken 8 200 8 {Passengers:[{id:"minecraft:zombie",NoAI:1b,NoGravity:1b,PersistenceRequired:1b}]}'); time.sleep(.4); w.ok('monture refusee',w.count('chicken')==0,w.count('zombie')); w.c('spawnblocker reset')
+    w.c('spawnblocker add chicken all'); w.c('kill @e[type=!player]'); w.wait(1.5)
+    w.c('summon zombie 8 200 8 {NoAI:1b,NoGravity:1b}'); w.wait(.2)
+    w.c('kill @e[type=zombie]'); w.wait(1.2); w.c('summon chicken 8 200 8 {Passengers:[{id:"minecraft:zombie",NoAI:1b,NoGravity:1b,PersistenceRequired:1b}]}'); w.wait(.4); w.ok('monture refusee',w.count('chicken')==0,w.count('zombie')); w.c('spawnblocker reset')
 def guarantees(w):
     """G1, G3, G9 and G10: not a mob, order of the rules, removal, answer with data."""
-    w.c('kill @e[type=!player]'); time.sleep(1); w.c('spawnblocker global all'); w.c('spawnblocker preset misc all')
+    w.c('kill @e[type=!player]'); w.wait(1); w.c('spawnblocker global all'); w.c('spawnblocker preset misc all')
     boat='boat' if w.s.rank<2 else 'oak_boat'
     for thing in (boat,'arrow','armor_stand'):
-        w.c(f'summon {thing} 8 200 8 {{NoGravity:1b}}'); time.sleep(.3); w.ok(f'G1 pas un mob: {thing}',w.count(thing)>=1); w.c(f'kill @e[type={thing}]')
+        w.c(f'summon {thing} 8 200 8 {{NoGravity:1b}}'); w.wait(.3); w.ok(f'G1 pas un mob: {thing}',w.count(thing)>=1); w.c(f'kill @e[type={thing}]')
     w.c('spawnblocker preset creatures none'); w.ok('G3 groupe avant global',w.summon('cow')==1 and w.summon('zombie')==0)
     w.c('spawnblocker add cow all'); w.ok('G3 mob avant groupe',w.summon('cow')==0 and w.summon('pig')==1)
     w.c('spawnblocker reset'); w.c('spawnblocker add zombie command')
@@ -82,18 +89,18 @@ def broken_files(w):
     """G7: a broken file leaves the rules in use."""
     w.c('spawnblocker add zombie all'); good=open(w.s.cfg).read()
     for name,text in (('vide',''),('type faux',json.dumps({'general':{'enabled':True,'rules':'x'}})),('enorme','x'*2000000),('mob inconnu',json.dumps({'general':{'rules':{'no:thing':['all'],'minecraft:zombie':['all']}}}))):
-        open(w.s.cfg,'w').write(text); time.sleep(2.5); w.ok(f'G7 fichier {name}','zombie' in w.c('spawnblocker list') and w.summon('zombie')==0); open(w.s.cfg,'w').write(good); time.sleep(2.5)
+        w.by_hand(text); w.ok(f'G7 fichier {name}','zombie' in w.c('spawnblocker list') and w.summon('zombie')==0); open(w.s.cfg,'w').write(good); time.sleep(2.5)
 def new_land(w):
     """Animals made with new land come by nature."""
-    w.c('spawnblocker reset'); w.c('kill @e[type=!player]'); time.sleep(1)
+    w.c('spawnblocker reset'); w.c('kill @e[type=!player]'); w.wait(1)
     w.c('gamerule doMobSpawning true'); w.c('gamerule spawn_mobs true'); n1=0
     for x in (48,304,560,816,1072,1328,1584):
-        n1=w.land(x); w.c('forceload remove all')
+        n1=w.land(x,True); w.c('forceload remove all')
         if n1>0: break
-    w.c('spawnblocker preset creatures natural'); n2=w.land(x+256); w.c('forceload remove all'); n2+=w.land(x+512); w.ok('nature: nouvelles terres',n1>0 and n2==0,f'sans {n1}, avec {n2}')
+    w.c('spawnblocker preset creatures natural'); n2=w.land(x+256,False); w.c('forceload remove all'); n2+=w.land(x+512,False); w.ok('nature: nouvelles terres',n1>0 and n2==0,f'sans {n1}, avec {n2}')
 def after_restart(w):
     """G5, G11 and G12: mobs already there, rules kept, rider without its mount."""
-    w.c('spawnblocker reset'); w.c('forceload remove all'); w.c('forceload add 0 0 31 31'); w.loaded(); time.sleep(1)
+    w.c('spawnblocker reset'); w.c('forceload remove all'); w.c('forceload add 0 0 31 31'); w.loaded(); w.wait(1)
     w.ok('cochon garde',w.summon('pig',AT)==1); w.c('save-all flush')
     stay='{NoGravity:1b,PersistenceRequired:1b,NoAI:1b'
     w.c(f'summon chicken 8 200 8 {stay},Passengers:[{{id:"minecraft:zombie",NoAI:1b,PersistenceRequired:1b}}]}}'); w.c('save-all flush')
@@ -114,7 +121,7 @@ def old_files(w):
     if line!=1: want['minecraft:husk']=[]
     if line==2: want['global_settings']=['natural','spawner','command']
     w.ok('anciens fichiers repris',j['rules']==want and j['commandPermissionLevel']==(3 if line==0 else 4),j)
-    w.loaded(); time.sleep(2); w.ok('mob deja la enleve',w.count('pig')==0); w.s.stop(w.c)
+    w.loaded(); until(lambda:w.count('zombie')==1,2); w.wait(1); w.ok('mob deja la enleve',w.count('pig')==0); w.s.stop(w.c)
 def logs(w):
     """No error of the mod in the two logs."""
     for n in (1,2):

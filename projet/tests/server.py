@@ -62,7 +62,7 @@ class Server:
         while time.time()-t<420:
             if s.process.poll() is not None: raise RuntimeError('server stopped: '+s.log(n)[-900:])
             if 'RCON running' in s.log(n): return Rcon(s.port)
-            time.sleep(.5)
+            time.sleep(.1)
         raise RuntimeError('no start')
     def stop(s,c):
         try: c('stop')
