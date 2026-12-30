@@ -101,3 +101,5 @@ Server suite on all 26 new jars: 55/55 per jar.
 After the code was tidied and the test scripts split, 2026-12-23, all 26 jars built again: unit tests 10/10 on fabric-1.21.1, jars 26/26, server 55/55 and game 12/12 on fabric-1.20.1, neoforge-1.21.1 and forge-26.4.1, made-up player 16/16, upgrade 6/6 and load 13/13 on neoforge-1.21.1. `measure/perf.py` and `measure/packets.py` were only loaded, not run in full.
 
 Final jars of f4f7195, 2026-12-27: jars 26/26, server 55/55 on all 26, game 12/12 on all 26. The first game run of two lanes failed to start; rerun passed.
+
+Final jars of 06d22e0, new icon, 2026-12-30: jars 26/26 (same icon in all 26, seen sharp in the mods list of neoforge-1.21.1), unit tests of fabric-1.21.1 passed, server 55/55 on all 26, game 12/12 on all 26. Two cells needed another run on a loaded PC: forge-1.21.1 (game not found by the test, then 12/12) and fabric-26.1.2 (start over 240 s, then 11/12 with one click and one picture lost, then game not found by the test, then 12/12). Server of neoforge-1.21.1 on a normal world with full Java: 55/55.
