@@ -5,8 +5,11 @@ import json, os, shutil, socket, struct, subprocess, sys, time, urllib.request, 
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
 import server_checks
+sys.path.append(os.path.expanduser('~/projets/oas/outils/mcweb'))
+import ready_server
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); BASE='/tmp/blocker-servers'
 VERS="1.20.1 1.21.1 1.21.4 1.21.8 1.21.11 26.1.2 26.2 26.3 26.4.1".split()
+LIGHT=['-XX:TieredStopAtLevel=1','-XX:ReservedCodeCacheSize=240m']
 def properties(path):
     return dict(x.split('=',1) for x in open(path).read().splitlines() if '=' in x)
 def props(cell):
@@ -37,7 +40,7 @@ class Rcon:
 class Server:
     """One dedicated server: its folder, its settings file and its process."""
     def __init__(s,cell,shift=0):
-        s.loader,s.version=cell.split('-',1); s.props=props(cell); s.rank=VERS.index(s.version); s.dir=f'{BASE}/{cell}'; s.process=None
+        s.loader,s.version=cell.split('-',1); s.props=props(cell); s.rank=VERS.index(s.version); s.dir=f'{BASE}/{cell}'; s.process=None; s.quick=not shift
         s.port=26000+10*s.rank+{'fabric':0,'neoforge':1,'forge':2}[s.loader]+shift; s.game_port=s.port+200
         s.cfg=s.dir+'/config/oas/mobs_blocker/mobs_blocker.json'; s.java=f"/usr/lib/jvm/java-{s.props['java_version']}-openjdk/bin/java"
         s.env=dict(os.environ,JAVA_HOME=os.path.dirname(os.path.dirname(s.java)),PATH=os.path.dirname(s.java)+':'+os.environ['PATH']); s.env.pop('LD_LIBRARY_PATH',None)
@@ -45,22 +48,13 @@ class Server:
         for old in os.listdir(s.dir+'/mods'):
             if old.startswith('mobs_blocker'): os.remove(f'{s.dir}/mods/{old}')
         shutil.copy(jar or f"{ROOT}/build/jars/mobs_blocker-{s.loader}-{s.version}-{properties(ROOT+'/gradle.properties')['mod_version']}.jar",s.dir+'/mods/')
-        s.command=[s.java,'-Xmx1400M']+(s.fabric() if s.loader=='fabric' else s.installer())+['nogui']
+        if s.loader=='fabric': s.fabric()
+        s.command=[s.java,'-Xmx1400M']+LIGHT*s.quick+ready_server.give(s.dir,s.loader,s.version,s.props['loader_version'],s.java)+['nogui']
         open(s.dir+'/eula.txt','w').write('eula=true\n')
-        open(s.dir+'/server.properties','w').write(f'online-mode=false\nwhite-list=false\nserver-port={s.game_port}\nenable-rcon=true\nrcon.port={s.port}\nrcon.password=x\nlevel-seed=42\nview-distance=4\nsimulation-distance=4\nserver-ip=127.0.0.1\nmax-tick-time=-1\nmax-players=200\nallow-flight=true\npause-when-empty-seconds=-1\nspawn-protection=0\nop-permission-level={os.environ.get("OP_LEVEL","4")}\n')
+        open(s.dir+'/server.properties','w').write(f'online-mode=false\nwhite-list=false\nserver-port={s.game_port}\nenable-rcon=true\nrcon.port={s.port}\nrcon.password=x\nlevel-seed=42\nlevel-type=minecraft\\:{"flat" if s.quick else "normal"}\nview-distance=4\nsimulation-distance=4\nserver-ip=127.0.0.1\nmax-tick-time=-1\nsync-chunk-writes=false\nmax-players=200\nallow-flight=true\npause-when-empty-seconds=-1\nspawn-protection=0\nop-permission-level={os.environ.get("OP_LEVEL","4")}\n')
     def fabric(s):
-        get(f"https://meta.fabricmc.net/v2/versions/loader/{s.version}/{s.props['loader_version']}/1.1.1/server/jar",s.dir+'/server.jar')
         q=urllib.parse.quote(json.dumps([s.version])); r=json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.modrinth.com/v2/project/fabric-api/version?game_versions={q}',headers={'User-Agent':'mod-test'}),timeout=60))
         f=[x for x in r if x['version_number']==s.props['fabric_version']][0]['files'][0]; get(f['url'],f"{s.dir}/mods/{f['filename']}")
-        return ['-jar','server.jar']
-    def installer(s):
-        n=s.props['loader_version']
-        if s.loader=='neoforge': u=f'https://maven.neoforged.net/releases/net/neoforged/neoforge/{n}/neoforge-{n}-installer.jar'; opt='--install-server'
-        else: n=f'{s.version}-{n}'; u=f'https://maven.minecraftforge.net/net/minecraftforge/forge/{n}/forge-{n}-installer.jar'; opt='--installServer'
-        get(u,s.dir+'/i.jar'); r=subprocess.run([s.java,'-jar','i.jar',opt],cwd=s.dir,env=s.env,capture_output=True,text=True,timeout=600)
-        if r.returncode: raise RuntimeError('installer '+r.stdout[-400:]+r.stderr[-300:])
-        a=[os.path.join(x,'unix_args.txt') for x,_,fs in os.walk(s.dir+'/libraries') if 'unix_args.txt' in fs]
-        return ['@'+a[0]] if a else ['-jar',[x for x in os.listdir(s.dir) if x.startswith('forge-') and x.endswith('.jar')][0]]
     def log(s,n): return open(f'{s.dir}/boot{n}.log',errors='replace').read()
     def boot(s,n):
         s.process=subprocess.Popen(['nice','-n','10']+s.command,cwd=s.dir,env=s.env,stdin=subprocess.PIPE,stdout=open(f'{s.dir}/boot{n}.log','w'),stderr=subprocess.STDOUT)
@@ -79,7 +73,7 @@ class Server:
         if stack: open(s.dir+'/stack.txt','w').write(subprocess.run([s.java[:-4]+'jstack',str(s.process.pid)],capture_output=True,text=True,timeout=60).stdout)
         s.process.kill(); s.process.wait()
 def run(cell,visit=None,jar=None,shift=0):
-    """`shift` moves the ports of a run that has its own BASE: its folder is used again and kept."""
+    """`shift` moves the ports of a run that has its own BASE: its folder is used again and kept, its world is a normal one and Java whole, as for players."""
     s=Server(cell,shift); res=[]
     if not shift: shutil.rmtree(s.dir,ignore_errors=True)
     os.makedirs(s.dir+'/mods',exist_ok=bool(shift))
